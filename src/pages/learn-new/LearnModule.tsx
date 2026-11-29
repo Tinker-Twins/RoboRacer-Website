@@ -2,25 +2,24 @@ import { Link, Navigate, useOutletContext, useParams } from "react-router-dom";
 import type { DocsSession, LearnDocsFile } from "../../lib/data";
 import { DocPage, DocHeader, DocSection, Glance } from "../../components/learn/docs/DocParts";
 import {
-  KIND_TAG,
   ROOT,
+  entryHref,
   fmtDate,
   fmtDay,
   labsOf,
   numberedLectures,
+  sessionHref,
   sessionsOf,
 } from "../../components/learn/docs/docsFormat";
 import { LINK, pad2 } from "../../components/learn/learnStyles";
 
-const TOC = [
-  { id: "mod-lectures", label: "Week by week" },
-  { id: "mod-labs", label: "Labs" },
-];
+const TOC = [{ id: "mod-lectures", label: "Week by week" }];
+const TOC_LABS = [...TOC, { id: "mod-labs", label: "Labs" }];
 
-function SessionRow({ s }: { s: DocsSession }) {
+function SessionRow({ docs, s }: { docs: LearnDocsFile; s: DocsSession }) {
   const lecture = s.lecture !== null;
-  const live = !!s.href;
-  const tag = KIND_TAG[s.kind];
+  const href = sessionHref(docs, s) ?? entryHref(docs, s.title);
+  const live = !!href;
   const extras = [s.tutorial, s.out && `Out: ${s.out}`, s.due && `Due: ${s.due}`].filter(Boolean) as string[];
 
   const body = (
@@ -41,11 +40,6 @@ function SessionRow({ s }: { s: DocsSession }) {
           >
             {s.title}
           </span>
-          {tag && (
-            <span className="rounded-pill border border-ink-950/20 px-2 py-0.5 font-mono text-eyebrow text-text-muted">
-              {tag}
-            </span>
-          )}
         </span>
         {extras.length > 0 && (
           <span className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-small text-text-body">
@@ -70,7 +64,7 @@ function SessionRow({ s }: { s: DocsSession }) {
   const grid = "grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 py-5 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:gap-x-6";
   return live ? (
     <Link
-      to={s.href as string}
+      to={href as string}
       className={`group ${grid} -mx-4 rounded-media px-4 transition-colors hover:bg-paper-100`}
     >
       {body}
@@ -84,7 +78,7 @@ export default function LearnModule() {
   const docs = useOutletContext<LearnDocsFile>();
   const { moduleSlug } = useParams();
   const mod = docs.outline.find((m) => m.slug === moduleSlug);
-  if (!mod || mod.id !== "A") return <Navigate to={ROOT} replace />;
+  if (!mod) return <Navigate to={ROOT} replace />;
 
   const sessions = sessionsOf(docs, mod.id);
   const lectures = numberedLectures(sessions);
@@ -93,7 +87,7 @@ export default function LearnModule() {
   const last = sessions[sessions.length - 1]?.date;
 
   return (
-    <DocPage toc={TOC}>
+    <DocPage toc={labs.length > 0 ? TOC_LABS : TOC}>
       <DocHeader
         crumbs={[{ label: "Learn", href: ROOT }, { label: `Module ${mod.id}` }]}
         title={
@@ -107,7 +101,7 @@ export default function LearnModule() {
             {mod.title}
           </>
         }
-        lead="The first module covers what you need to understand and control the RoboRacer autonomous vehicle system: ROS 2, the simulator, the car itself, and your first reactive controllers."
+        lead={mod.summary}
       >
         <Glance
           items={[
@@ -126,22 +120,41 @@ export default function LearnModule() {
         <ol className="divide-y divide-ink-950/10 border-y border-ink-950/10">
           {sessions.map((s) => (
             <li key={`${s.date}-${s.title}`}>
-              <SessionRow s={s} />
+              <SessionRow docs={docs} s={s} />
             </li>
           ))}
         </ol>
       </DocSection>
 
+      {labs.length > 0 && (
       <DocSection id="mod-labs" title="Labs" lead="Handed out in class, done outside it.">
         <ul className="divide-y divide-ink-950/10 border-y border-ink-950/10">
           {labs.map((l) => (
             <li key={l.number} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-4 gap-y-1 py-4 sm:grid-cols-[4rem_minmax(0,1fr)_auto]">
               <span className="font-mono text-small font-semibold text-text-strong">Lab {l.number}</span>
-              <Link to={`${ROOT}/doc/assignments/labs/lab${l.number}`} className={`${LINK} text-body font-semibold`}>
-                {l.optional ? "Optional: " : ""}
-                {l.title}
-              </Link>
+              {(() => {
+                const to = entryHref(docs, `${l.optional ? "Optional " : ""}Lab ${l.number}: ${l.title}`);
+                const name = `${l.optional ? "Optional: " : ""}${l.title}`;
+                return to ? (
+                  <Link to={to} className={`${LINK} text-body font-semibold`}>
+                    {name}
+                  </Link>
+                ) : (
+                  <span className="text-body font-semibold text-text-strong">{name}</span>
+                );
+              })()}
               <span className="col-start-2 font-mono text-small text-text-muted sm:col-start-3 sm:text-right">
+                {docs.labs.find((x) => x.number === l.number) && (
+                  <a
+                    href={docs.labs.find((x) => x.number === l.number)?.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mr-3 font-sans text-small text-rr-violet-deep underline decoration-rr-violet/30 underline-offset-4 hover:decoration-rr-violet hover:decoration-2"
+                  >
+                    GitHub
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
                 Out {fmtDay(l.out)}
                 {l.due ? ` · Due ${fmtDay(l.due)}` : ""}
               </span>
@@ -149,6 +162,7 @@ export default function LearnModule() {
           ))}
         </ul>
       </DocSection>
+      )}
     </DocPage>
   );
 }

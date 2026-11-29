@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useOutletContext, useParams } from "react-
 import { loadDocsPage, type LearnDocsFile } from "../../lib/data";
 import { DocPage, DocHeader } from "../../components/learn/docs/DocParts";
 import type { TocItem } from "../../components/learn/docs/DocsToc";
-import { ROOT, flatNav, moduleOfPath } from "../../components/learn/docs/docsFormat";
+import { ROOT, flatNav, legacyTarget } from "../../components/learn/docs/docsFormat";
 import { LINK } from "../../components/learn/learnStyles";
 
 /**
@@ -13,9 +13,10 @@ import { LINK } from "../../components/learn/learnStyles";
  * restyled by .doc-prose; links inside it that stay on the site navigate
  * without a reload.
  */
-export default function LearnDoc() {
+export default function LearnDoc({ docKey }: { docKey?: string }) {
   const docs = useOutletContext<LearnDocsFile>();
-  const key = useParams()["*"] ?? "";
+  const params = useParams();
+  const key = docKey ?? params["*"] ?? "";
   const info = docs.pages[key];
   const navigate = useNavigate();
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -47,15 +48,12 @@ export default function LearnDoc() {
   }, [docs, info]);
 
   if (!info) return <Navigate to={ROOT} replace />;
+  // A lecture or tutorial the schedule now covers lives on its own page, with the sheet's slides and video.
+  const moved = legacyTarget(docs, key);
+  if (moved) return <Navigate to={moved} replace />;
   if (info.native) return <Navigate to={info.to} replace />;
 
-  const moduleId = moduleOfPath(info.to, docs);
-  const moduleItem = docs.nav.flatMap((g) => g.items).find((i) => i.id === moduleId);
-  const crumbs = [
-    { label: "Learn", href: ROOT },
-    ...(moduleItem ? [{ label: `Module ${moduleItem.id}`, href: moduleItem.to }] : []),
-    { label: info.title },
-  ];
+  const crumbs = [{ label: "Learn", href: ROOT }, { label: info.title }];
 
   // A link in the body that stays on this site is a router navigation.
   const onBodyClick = (e: MouseEvent<HTMLDivElement>) => {

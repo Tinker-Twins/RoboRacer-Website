@@ -978,7 +978,12 @@ export type DocsSessionKind =
 
 export type DocsSheetLink = { label: string; url: string };
 /** A tutorial named in the schedule, with the links the sheet gives it. */
-export type DocsTutorial = { text: string; links: DocsSheetLink[] };
+export type DocsTutorial = {
+  text: string;
+  links: DocsSheetLink[];
+  /** The exported coursekit page that holds this tutorial's prose, if any. */
+  legacy?: string;
+};
 
 export type DocsSession = {
   module: string;
@@ -996,8 +1001,8 @@ export type DocsSession = {
   out: string;
   due: string;
   note?: string;
-  /** The session's page, where there is one. */
-  href?: string;
+  /** The exported coursekit page that holds this session's prose, if any. */
+  legacy?: string;
 };
 
 /** A module of the Fall 2026 outline (A to E), as the syllabus groups it. */
@@ -1069,13 +1074,54 @@ export type DocsGrading = {
   source: string;
 };
 
+/** A lab's template repository and its short, uniform description. */
+export type DocsLabInfo = {
+  number: number;
+  title: string;
+  /** Labs from 4 on are done in teams. */
+  team: boolean;
+  repo: string;
+  summary: string;
+  goals: string[];
+  /** How the lab is handed in and graded. */
+  submit: string;
+};
+
+export type DocsPerson = { name: string; email: string; photo: string };
+
+/** The Fall 2026 course page: details, people, grading and links, from the
+ * Lecture 1 slides and the Penn registrar entry. */
+export type DocsFall26 = {
+  university: string;
+  code: string;
+  title: string;
+  term: string;
+  description: string[];
+  prerequisites: string[];
+  details: { label: string; value: string }[];
+  registration: { note: string; label: string; url: string };
+  attributes: string[];
+  instructor: DocsPerson & {
+    role: string;
+    department: string;
+    titles: string[];
+    office: string;
+    lab: string;
+    office_hours: string;
+    web: string;
+  };
+  team: DocsPerson[];
+  grading: { pct: number; title: string; body: string }[];
+  links: { label: string; url: string; note: string }[];
+  source: string;
+};
+
 export type LearnDocsFile = {
   updated: string;
   meta: {
     courses_url: string;
     slack_url: string;
     sheet_url: string;
-    sample_syllabus_url: string;
     license: string;
     license_url: string;
   };
@@ -1101,6 +1147,8 @@ export type LearnDocsFile = {
   schedule: DocsSession[];
   schedule_note: string;
   grading: DocsGrading;
+  labs: DocsLabInfo[];
+  fall26: DocsFall26;
   lecture1: {
     module: string;
     number: number;

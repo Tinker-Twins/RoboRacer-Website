@@ -45,6 +45,7 @@
   --color-rr-grad-end: #6d28d9;     /* gradient text + animated border, end stop */
   --color-rr-magenta-bright: #e879f9; /* accent TEXT on ink and magenta tints (AA) */
   --color-rr-magenta-deep: #a21caf;   /* accent TEXT on magenta-tinted paper chips (AA) */
+  --color-rr-race: #f59e0b;           /* /learn-new races only: one amber for every race block, apart from the module hues */
 
   /* ---- Ink base: cinematic sections (hero, chapters, footer) ---- */
   --color-ink-950: #07070d;
@@ -911,16 +912,25 @@ body {
 .rule-card { position: relative; overflow: hidden; border: 1px solid rgb(7 7 13 / .1); border-radius: .75rem; background: var(--color-paper-50); }
 .rule-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--color-rr-cyan), var(--color-rr-grad-start), var(--color-rr-grad-end)); }
 
-/* Syllabus outline: one hue per module, all drawn from the logo gradient. Colour only
-   tints the band and chip; text stays ink so contrast never depends on it. */
-.syl-A { --m: var(--color-rr-cyan); }
+/* Syllabus outline: one hue per module, drawn from the logo gradient. Colour only
+   tints: a 3px rule on top, the chip, a wash behind the heading and every other
+   row. Text stays ink, so contrast never depends on the hue. */
+.syl-A { --m: var(--color-rr-cyan); --t: 15%; --h: 22%; }
 .syl-B { --m: var(--color-rr-violet); }
 .syl-C { --m: var(--color-rr-magenta); }
 .syl-D { --m: color-mix(in oklab, var(--color-rr-cyan) 50%, var(--color-rr-violet)); }
 .syl-E { --m: var(--color-ink-700); }
-.syl-mod { border: 1px solid rgb(7 7 13 / .1); border-radius: .75rem; background: var(--color-paper-50); overflow: hidden; }
-.syl-mod__head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(7 7 13 / .1); background: color-mix(in oklab, var(--m) 10%, var(--color-paper-50)); border-left: 4px solid var(--m); }
-.syl-chip { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: .5rem; background: var(--m); color: var(--color-text-strong); font-family: var(--font-mono); font-weight: 700; }
+.syl-R { --m: var(--color-rr-race); }
+.syl-mod { position: relative; overflow: hidden; border: 1px solid rgb(7 7 13 / .08); border-radius: 1rem; background: var(--color-paper-50); box-shadow: 0 1px 2px rgb(7 7 13 / .04); }
+.syl-mod::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--m); }
+.syl-mod__head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 1.5rem 1.5rem 1.125rem; background: linear-gradient(180deg, color-mix(in oklab, var(--m) var(--h, 12%), var(--color-paper-50)), var(--color-paper-50)); }
+.syl-chip { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; flex: none; border-radius: .625rem; background: var(--m); color: var(--color-text-strong); font-family: var(--font-mono); font-weight: 700; }
 .syl-B .syl-chip, .syl-E .syl-chip { color: #fff; }
-.syl-row { border-left: 4px solid color-mix(in oklab, var(--m) 55%, transparent); }
-.syl-row--race { background: color-mix(in oklab, var(--m) 9%, transparent); }
+.syl-row { border-top: 1px solid rgb(7 7 13 / .05); }
+/* Alternate rows: plain, then a light shade of the module's own colour. */
+.syl-mod tbody > .syl-row:nth-child(even) { background: color-mix(in oklab, var(--m) var(--t, 6%), var(--color-paper-50)); }
+.syl-mod tbody > .syl-row--project, .syl-mod tbody > .syl-row--project:nth-child(even) { background: color-mix(in oklab, var(--color-ink-700) 5%, var(--color-paper-50)); }
+/* "L7": a lecture's number as a small chip in the module's hue. */
+.syl-lt { display: inline-block; margin-right: .5rem; padding: .0625rem .4rem; border-radius: .375rem; background: color-mix(in oklab, var(--m) 18%, var(--color-paper-50)); color: var(--color-text-strong); font-family: var(--font-mono); font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; vertical-align: .0625rem; }
+/* Tutorials under a lecture: a rule in the module's hue marks the level. */
+.syl-sub { border-left: 2px solid color-mix(in oklab, var(--m) 45%, transparent); }

@@ -5,7 +5,6 @@
   "courses_url": "/learn/courses",
   "slack_url": "https://join.slack.com/t/f1tenth-teams/shared_invite/enQtMzc3ODU2ODM1NzE3LTBjMmVkMzZjZTJiNWUzZDFhZTJiODgzMjg0MTA1MDAxZTUxMzkwMDRhNTM2NzdjNDc5MTk5YTc5YmNhNTdhMTUs",
   "sheet_url": "https://docs.google.com/spreadsheets/d/1wQHe5NhgHJOZHu-soy2mrQD2J2Q5w6LgNwgiwY_NwrY/edit?gid=1495810379",
-  "sample_syllabus_url": "https://drive.google.com/file/d/1RP3umXQuymEi8qzeLRBn8AtH99lDwLUv/view?usp=drive_link",
   "license": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0",
   "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
  },
@@ -80,8 +79,7 @@
    "tutorial": "",
    "tutorials": [],
    "out": "",
-   "due": "Lab 0",
-   "href": "/learn-new/module-a/lecture-1"
+   "due": "Lab 0"
   },
   {
    "module": "A",
@@ -117,7 +115,7 @@
    ],
    "out": "Lab 1: ROS 2",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleA/lecture02"
+   "legacy": "lectures/ModuleA/lecture02"
   },
   {
    "module": "A",
@@ -136,7 +134,8 @@
        "label": "Slides",
        "url": "https://docs.google.com/presentation/d/1-ow1h-DCF_a7EnmRN9TXf27P5pIw-KHp/edit?usp=sharing&ouid=107763294645015179311&rtpof=true&sd=true"
       }
-     ]
+     ],
+     "legacy": "lectures/ModuleA/tutorial1"
     },
     {
      "text": "T2: Intro to Git",
@@ -185,7 +184,7 @@
    ],
    "out": "",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleB/lecture04"
+   "legacy": "lectures/ModuleB/lecture04"
   },
   {
    "module": "A",
@@ -208,7 +207,8 @@
        "label": "Repo",
        "url": "https://github.com/f1tenth/f1tenth_gym_ros/tree/dev-humble"
       }
-     ]
+     ],
+     "legacy": "lectures/ModuleA/tutorial2"
     }
    ],
    "out": "Lab 2: Automatic Emergency Braking",
@@ -240,7 +240,7 @@
      "text": "Intro to Leaderboard",
      "links": [
       {
-       "label": "Link",
+       "label": "Leaderboard",
        "url": "https://roboracer-class.github.io/leaderboard/"
       }
      ]
@@ -248,7 +248,7 @@
    ],
    "out": "Lab 3: Wall Following",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleB/lecture05"
+   "legacy": "lectures/ModuleB/lecture05"
   },
   {
    "module": "A",
@@ -309,12 +309,13 @@
        "label": "Slides",
        "url": "https://docs.google.com/presentation/d/1FYhqu2brVKMVi0uCPoa5PyaNU1vTJqHRf5oPmQRQgfk/edit?usp=sharing"
       }
-     ]
+     ],
+     "legacy": "lectures/ModuleA/tutorial3"
     }
    ],
    "out": "",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleA/lecture03"
+   "legacy": "lectures/ModuleA/lecture03"
   },
   {
    "module": "A",
@@ -345,12 +346,13 @@
        "label": "Slides",
        "url": "https://docs.google.com/presentation/d/1qHHgZ1h3grANN1Z5K00dOuNCsI0A0cVurFC_wawmUes/edit?usp=sharing"
       }
-     ]
+     ],
+     "legacy": "lectures/ModuleB/tutorial4"
     }
    ],
    "out": "Lab 4: Follow the Gap",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleB/lecture06"
+   "legacy": "lectures/ModuleB/lecture06"
   },
   {
    "module": "A",
@@ -370,7 +372,7 @@
        "url": "https://docs.google.com/presentation/d/1qHHgZ1h3grANN1Z5K00dOuNCsI0A0cVurFC_wawmUes/edit?usp=sharing"
       },
       {
-       "label": "Remote",
+       "label": "Remote setup",
        "url": "https://drive.google.com/file/d/1rITguVopXJRC7aJc6ohtkfmKLkyxJBLd/view?usp=sharing"
       }
      ]
@@ -438,12 +440,13 @@
        "label": "Slides",
        "url": "https://docs.google.com/presentation/d/1MjgUMsUASPYMLtZ1bKrF7CEdn8pBhxS-u9xVrfE9vHs/edit?usp=sharing"
       }
-     ]
+     ],
+     "legacy": "lectures/ModuleC/tutorial5"
     }
    ],
    "out": "Lab 5: SLAM & Pure Pursuit",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleC/lecture09"
+   "legacy": "lectures/ModuleC/lecture09"
   },
   {
    "module": "B",
@@ -474,12 +477,13 @@
        "label": "Slides",
        "url": "https://docs.google.com/presentation/d/1MjgUMsUASPYMLtZ1bKrF7CEdn8pBhxS-u9xVrfE9vHs/edit?usp=sharing"
       }
-     ]
+     ],
+     "legacy": "lectures/ModuleC/tutorial5"
     }
    ],
    "out": "",
    "due": "Lab 4",
-   "href": "/learn-new/doc/lectures/ModuleD/lecture10"
+   "legacy": "lectures/ModuleD/lecture10"
   },
   {
    "module": "B",
@@ -510,7 +514,8 @@
        "label": "Slides",
        "url": "https://docs.google.com/presentation/d/1MjgUMsUASPYMLtZ1bKrF7CEdn8pBhxS-u9xVrfE9vHs/edit?usp=sharing"
       }
-     ]
+     ],
+     "legacy": "lectures/ModuleC/tutorial5"
     }
    ],
    "out": "",
@@ -594,12 +599,17 @@
    "lecture": 11,
    "title": "Local Planning: RRT, Spline Based Planner",
    "materials": [
-    "Slides"
+    "Slides",
+    "Worksheet"
    ],
    "links": [
     {
      "label": "Slides",
      "url": "https://docs.google.com/presentation/d/1q3tFFA5ZswzOiyGoY2hudhapEuJOCGdxtuDkPPGdZCk/edit?usp=sharing"
+    },
+    {
+     "label": "Worksheet",
+     "url": "/learn/rrt/"
     }
    ],
    "tutorial": "T8: Intro to RRT*",
@@ -608,7 +618,7 @@
      "text": "T8: Intro to RRT*",
      "links": [
       {
-       "label": "Link",
+       "label": "Worksheet",
        "url": "https://roboracer.ai/learn/rrt/"
       }
      ]
@@ -616,7 +626,7 @@
    ],
    "out": "Lab 6: Motion Planning",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleD/lecture11"
+   "legacy": "lectures/ModuleD/lecture11"
   },
   {
    "module": "C",
@@ -680,12 +690,17 @@
    "lecture": 13,
    "title": "Optimization & Control II: Model Predictive Control",
    "materials": [
-    "Slides"
+    "Slides",
+    "Worksheet"
    ],
    "links": [
     {
      "label": "Slides",
      "url": "https://docs.google.com/presentation/d/1D2iLDV3Zit_tELMWB8PFOVlfNVikmD7S49MQxj8-Z7k/edit?usp=sharing"
+    },
+    {
+     "label": "Worksheet",
+     "url": "/learn/mpc/"
     }
    ],
    "tutorial": "Optimization & Control II: Model Predictive Control",
@@ -702,7 +717,7 @@
    ],
    "out": "Lab 7: MPC",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleF/lecture21"
+   "legacy": "lectures/ModuleF/lecture21"
   },
   {
    "module": "C",
@@ -792,7 +807,8 @@
    "title": "Practical Reinforcement Learning",
    "materials": [
     "Slides",
-    "F1tenth_rl code"
+    "F1tenth_rl code",
+    "Worksheet"
    ],
    "links": [
     {
@@ -802,6 +818,10 @@
     {
      "label": "F1tenth_rl code",
      "url": "https://github.com/JeffersonKoumbaMoussadjiLu/f1tenth_rl_humble/tree/main"
+    },
+    {
+     "label": "Worksheet",
+     "url": "/learn/rl/"
     }
    ],
    "tutorial": "T11: Train RL Policies in RoboRacer gym",
@@ -838,7 +858,7 @@
    "tutorials": [],
    "out": "",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleF/lecture20"
+   "legacy": "lectures/ModuleF/lecture20"
   },
   {
    "module": "C",
@@ -864,7 +884,7 @@
    "tutorials": [],
    "out": "Debate: Ethics for AVs",
    "due": "Debate Summary",
-   "href": "/learn-new/doc/lectures/ModuleF/lecture22"
+   "legacy": "lectures/ModuleF/lecture22"
   },
   {
    "module": "C",
@@ -1000,7 +1020,7 @@
    "tutorials": [],
    "out": "Final Project",
    "due": "",
-   "href": "/learn-new/doc/lectures/ModuleF/lecture23"
+   "legacy": "lectures/ModuleF/lecture23"
   },
   {
    "module": "D",
@@ -1066,8 +1086,7 @@
    "tutorial": "",
    "tutorials": [],
    "out": "",
-   "due": "",
-   "href": "/learn-new/doc/lectures/ModuleG/lecture26"
+   "due": ""
   },
   {
    "module": "E",
@@ -1081,8 +1100,7 @@
    "tutorials": [],
    "out": "",
    "due": "",
-   "note": "Dec 5-6 in Houston Hall",
-   "href": "/learn-new/doc/lectures/ModuleG/lecture28"
+   "note": "Dec 5-6 in Houston Hall"
   },
   {
    "module": "E",
@@ -1206,239 +1224,6 @@
    ]
   },
   {
-   "group": "Modules",
-   "items": [
-    {
-     "to": "/learn-new/module-a",
-     "id": "A",
-     "title": "Introduction to ROS, RoboRacer & Simulator",
-     "children": [
-      {
-       "kind": "lecture",
-       "num": "1",
-       "title": "Intro to Autonomous Driving: Perception, Planning Control",
-       "to": "/learn-new/module-a/lecture-1"
-      },
-      {
-       "kind": "lecture",
-       "num": "2",
-       "title": "Automatic Emergency Braking",
-       "to": "/learn-new/doc/lectures/ModuleA/lecture02"
-      },
-      {
-       "kind": "lecture",
-       "num": "3",
-       "title": "PID for Wall Following",
-       "to": "/learn-new/doc/lectures/ModuleB/lecture04"
-      },
-      {
-       "kind": "lecture",
-       "num": "4",
-       "title": "Follow the Gap: Obstacle Avoidance",
-       "to": "/learn-new/doc/lectures/ModuleB/lecture05"
-      },
-      {
-       "kind": "lecture",
-       "num": "5",
-       "title": "Rigid Body Transforms",
-       "to": "/learn-new/doc/lectures/ModuleA/lecture03"
-      },
-      {
-       "kind": "lecture",
-       "num": "6",
-       "title": "Vehicle States and Vehicle Dynamics",
-       "to": "/learn-new/doc/lectures/ModuleB/lecture06"
-      }
-     ]
-    },
-    {
-     "to": "/learn-new/doc/lectures/ModuleB/index",
-     "id": "B",
-     "title": "Reactive Methods",
-     "children": [
-      {
-       "to": "/learn-new/doc/lectures/ModuleB/lecture04",
-       "kind": "lecture",
-       "num": "4",
-       "title": "Laplace Domain Dynamics & PID",
-       "children": [
-        {
-         "to": "/learn-new/doc/lectures/ModuleB/tutorial4",
-         "kind": "tutorial",
-         "num": "4",
-         "title": "Getting to know the car and battery & safety"
-        }
-       ]
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleB/lecture05",
-       "kind": "lecture",
-       "num": "5",
-       "title": "Follow the Gap: Obstacle Avoidance"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleB/lecture06",
-       "kind": "lecture",
-       "num": "6",
-       "title": "Vehicle States and Vehicle Dynamics"
-      }
-     ]
-    },
-    {
-     "to": "/learn-new/doc/lectures/ModuleC/index",
-     "id": "C",
-     "title": "Mapping & Localization",
-     "children": [
-      {
-       "to": "/learn-new/doc/lectures/ModuleC/lecture07",
-       "kind": "lecture",
-       "num": "7",
-       "title": "Filtering"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleC/lecture08",
-       "kind": "lecture",
-       "num": "8",
-       "title": "Localization: Particle Filter"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleC/lecture09",
-       "kind": "lecture",
-       "num": "9",
-       "title": "Introduction to Graph-based SLAM",
-       "children": [
-        {
-         "to": "/learn-new/doc/lectures/ModuleC/tutorial5",
-         "kind": "tutorial",
-         "num": "5",
-         "title": "Running slam_toolbox and pf"
-        }
-       ]
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleC/lecture09optional",
-       "kind": "lecture",
-       "num": "9",
-       "title": "Scan Matching I & II",
-       "optional": true
-      }
-     ]
-    },
-    {
-     "to": "/learn-new/doc/lectures/ModuleD/index",
-     "id": "D",
-     "title": "Planning & Control",
-     "children": [
-      {
-       "to": "/learn-new/doc/lectures/ModuleD/lecture10",
-       "kind": "lecture",
-       "num": "10",
-       "title": "Pure Pursuit"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleD/lecture11",
-       "kind": "lecture",
-       "num": "11",
-       "title": "Local Planning: RRT, Spline Based Planner"
-      }
-     ]
-    },
-    {
-     "to": "/learn-new/doc/lectures/ModuleE/index",
-     "id": "E",
-     "title": "Vision",
-     "children": [
-      {
-       "to": "/learn-new/doc/lectures/ModuleE/lecture12",
-       "kind": "lecture",
-       "num": "12",
-       "title": "Classical Perception"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleE/lecture13",
-       "kind": "lecture",
-       "num": "13",
-       "title": "Machine Learning Perception"
-      }
-     ]
-    },
-    {
-     "to": "/learn-new/doc/lectures/ModuleF/index",
-     "id": "F",
-     "title": "Special Topics",
-     "children": [
-      {
-       "to": "/learn-new/doc/lectures/ModuleF/lecture17",
-       "kind": "lecture",
-       "num": "17",
-       "title": "Detection and Pose Estimation"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleF/lecture18",
-       "kind": "lecture",
-       "num": "18",
-       "title": "Extending Single View and YOLO"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleF/lecture19",
-       "kind": "lecture",
-       "num": "19",
-       "title": "Project Proposal"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleF/lecture20",
-       "kind": "lecture",
-       "num": "20",
-       "title": "Raceline Optimization"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleF/lecture21",
-       "kind": "lecture",
-       "num": "21",
-       "title": "Model Predictive Control"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleF/lecture22",
-       "kind": "lecture",
-       "num": "22",
-       "title": "Moral Decision Making"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleF/lecture23",
-       "kind": "lecture",
-       "num": "23-25",
-       "title": "Special Topics"
-      }
-     ]
-    },
-    {
-     "to": "/learn-new/doc/lectures/ModuleG/index",
-     "id": "G",
-     "title": "RoboRacer Grand Prix",
-     "children": [
-      {
-       "to": "/learn-new/doc/lectures/ModuleG/lecture26",
-       "kind": "lecture",
-       "num": "26",
-       "title": "Project Demos"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleG/lecture27",
-       "kind": "lecture",
-       "num": "27",
-       "title": "Race Prep"
-      },
-      {
-       "to": "/learn-new/doc/lectures/ModuleG/lecture28",
-       "kind": "lecture",
-       "num": "28",
-       "title": "Race 3: RoboRacer Grand Prix!"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "group": "Assignments",
    "items": [
     {
@@ -1447,65 +1232,43 @@
      "children": [
       {
        "to": "/learn-new/doc/assignments/labs/lab1",
-       "title": "Lab 1 - Introduction to ROS2"
+       "title": "Lab 1: Intro to ROS 2"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab2",
-       "title": "Lab 2 - Automatic Emergency Braking"
+       "title": "Lab 2: Automatic Emergency Braking"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab3",
-       "title": "Lab 3 - Wall Following"
+       "title": "Lab 3: Wall Following"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab4",
-       "title": "Lab 4 - Follow the Gap"
+       "title": "Lab 4: Follow the Gap"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab5",
-       "title": "Lab 5 - SLAM and Pure Pursuit"
+       "title": "Lab 5: SLAM and Pure Pursuit"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab6",
-       "title": "Lab 6 - Motion Planning"
+       "title": "Lab 6: Motion Planning"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab7",
-       "title": "Lab 7 - Model Predictive Control"
+       "title": "Lab 7: Model Predictive Control"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab8",
-       "title": "Lab 8 - Model Predictive Path Integral Control"
+       "title": "Lab 8: Model Predictive Path Integral Control"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab9",
-       "title": "Lab 9 - Perception & Vision"
+       "title": "Lab 9: Reinforcement Learning"
       },
       {
        "to": "/learn-new/doc/assignments/labs/lab10",
-       "title": "Lab 10 - Reinforcement Learning"
-      },
-      {
-       "to": "/learn-new/doc/assignments/labs/solutions",
-       "title": "Solutions"
-      }
-     ]
-    },
-    {
-     "to": "/learn-new/doc/assignments/races/index",
-     "title": "Races",
-     "children": [
-      {
-       "to": "/learn-new/doc/assignments/races/race1",
-       "title": "Race 1"
-      },
-      {
-       "to": "/learn-new/doc/assignments/races/race2",
-       "title": "Race 2"
-      },
-      {
-       "to": "/learn-new/doc/assignments/races/race3",
-       "title": "Race 3"
+       "title": "Lab 10: Vision Lab"
       }
      ]
     },
@@ -1558,67 +1321,67 @@
    "title": "Labs",
    "to": "/learn-new/doc/assignments/labs/index",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab1": {
-   "title": "Lab 1 - Introduction to ROS2",
+   "title": "Lab 1: Intro to ROS 2",
    "to": "/learn-new/doc/assignments/labs/lab1",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab10": {
-   "title": "Lab 10 - Reinforcement Learning",
+   "title": "Lab 10: Vision Lab",
    "to": "/learn-new/doc/assignments/labs/lab10",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab2": {
-   "title": "Lab 2 - Automatic Emergency Braking",
+   "title": "Lab 2: Automatic Emergency Braking",
    "to": "/learn-new/doc/assignments/labs/lab2",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab3": {
-   "title": "Lab 3 - Wall Following",
+   "title": "Lab 3: Wall Following",
    "to": "/learn-new/doc/assignments/labs/lab3",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab4": {
-   "title": "Lab 4 - Follow the Gap",
+   "title": "Lab 4: Follow the Gap",
    "to": "/learn-new/doc/assignments/labs/lab4",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab5": {
-   "title": "Lab 5 - SLAM and Pure Pursuit",
+   "title": "Lab 5: SLAM and Pure Pursuit",
    "to": "/learn-new/doc/assignments/labs/lab5",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab6": {
-   "title": "Lab 6 - Motion Planning",
+   "title": "Lab 6: Motion Planning",
    "to": "/learn-new/doc/assignments/labs/lab6",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab7": {
-   "title": "Lab 7 - Model Predictive Control",
+   "title": "Lab 7: Model Predictive Control",
    "to": "/learn-new/doc/assignments/labs/lab7",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab8": {
-   "title": "Lab 8 - Model Predictive Path Integral Control",
+   "title": "Lab 8: Model Predictive Path Integral Control",
    "to": "/learn-new/doc/assignments/labs/lab8",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/lab9": {
-   "title": "Lab 9 - Perception & Vision",
+   "title": "Lab 9: Reinforcement Learning",
    "to": "/learn-new/doc/assignments/labs/lab9",
    "module": null,
-   "native": false
+   "native": true
   },
   "assignments/labs/solutions": {
    "title": "Solutions",
@@ -1907,6 +1670,12 @@
    "to": "/learn-new/doc/support/contact",
    "module": null,
    "native": false
+  },
+  "introduction/syllabus-fall26": {
+   "title": "Syllabus, Fall 2026",
+   "to": "/learn-new/syllabus-fall26",
+   "module": null,
+   "native": true
   }
  },
  "grading": {
@@ -2301,5 +2070,281 @@
    ]
   },
   "source": "Lab template READMEs (f1tenth_lab1_template to f1tenth_lab8_template) and the leaderboard README, read 2026-11-17."
+ },
+ "labs": [
+  {
+   "number": 1,
+   "title": "Intro to ROS 2",
+   "team": false,
+   "repo": "https://github.com/f1tenth/f1tenth_lab1_template",
+   "summary": "Get familiar with the ROS 2 workflow: build a package with publisher and subscriber nodes and a launch file.",
+   "goals": [
+    "The ROS 2 workflow",
+    "Nodes with publishers and subscribers",
+    "ROS 2 package structure, files and dependencies",
+    "Launch files"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 2,
+   "title": "Automatic Emergency Braking",
+   "team": false,
+   "repo": "https://github.com/f1tenth/f1tenth_lab2_template",
+   "summary": "Use the laser scan and the instantaneous time to collision to make the car brake before it hits something.",
+   "goals": [
+    "The LaserScan message in ROS 2",
+    "Instantaneous time to collision (iTTC)",
+    "Safety-critical systems"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 3,
+   "title": "Wall Following",
+   "team": false,
+   "repo": "https://github.com/f1tenth/f1tenth_lab3_template",
+   "summary": "Drive the car along a wall with a PID controller.",
+   "goals": [
+    "PID controllers",
+    "Driving the car autonomously by wall following"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 4,
+   "title": "Follow the Gap",
+   "team": true,
+   "repo": "https://github.com/f1tenth/f1tenth_lab4_template",
+   "summary": "Avoid obstacles with the follow-the-gap reactive method.",
+   "goals": [
+    "Reactive methods for obstacle avoidance"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 5,
+   "title": "SLAM and Pure Pursuit",
+   "team": true,
+   "repo": "https://github.com/f1tenth/f1tenth_lab5_template",
+   "summary": "Map the track with SLAM, localize with a particle filter, and follow a path with pure pursuit.",
+   "goals": [
+    "SLAM",
+    "Localization with a particle filter",
+    "The pure pursuit algorithm"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 6,
+   "title": "Motion Planning",
+   "team": true,
+   "repo": "https://github.com/f1tenth/f1tenth_lab6_template",
+   "summary": "Plan collision-free paths with sampling-based motion planning, RRT and its variants.",
+   "goals": [
+    "Configuration space and workspace; free space and obstacle space",
+    "Occupancy grids and costmaps",
+    "Sampling-based planning: RRT and its variants"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 7,
+   "title": "Model Predictive Control",
+   "team": true,
+   "repo": "https://github.com/f1tenth/f1tenth_lab7_template",
+   "summary": "Formulate and solve a model predictive controller for the car with convex optimization.",
+   "goals": [
+    "Convex optimization",
+    "Linearization and discretization",
+    "Optimal control"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 8,
+   "title": "Model Predictive Path Integral Control",
+   "team": true,
+   "repo": "https://github.com/f1tenth/f1tenth_lab8_template",
+   "summary": "Implement MPPI: discretize the car's dynamics and run sampling-based model predictive path integral control.",
+   "goals": [
+    "Discretization: forward Euler and Runge-Kutta 4",
+    "Model predictive path integral (MPPI) control"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 9,
+   "title": "Reinforcement Learning",
+   "team": true,
+   "repo": "https://github.com/f1tenth/f1tenth_lab9_template",
+   "summary": "Train a driving policy with PPO in simulation, then deploy it on the real car through ONNX.",
+   "goals": [
+    "Markov decision process (MDP) formulation for autonomous racing",
+    "Proximal policy optimization (PPO)",
+    "Sim-to-real transfer of a learned policy",
+    "Deploying a trained policy on the real car via ONNX"
+   ],
+   "submit": "An autograder builds your code and runs it; TAs grade the videos. Push a tag named submission to start the autograder."
+  },
+  {
+   "number": 10,
+   "title": "Vision Lab",
+   "team": true,
+   "repo": "https://github.com/f1tenth/f1tenth_lab10_template",
+   "summary": "Use the camera, calibrate it against the LiDAR, and train and deploy an object detector with TensorRT.",
+   "goals": [
+    "Accessing and controlling a camera with v4l2",
+    "Calibrating camera intrinsics and extrinsics with other sensors",
+    "Triangulating a target object in 3D using depth",
+    "Training and deploying an object detector with TensorRT"
+   ],
+   "submit": "Push your code to your team's GitHub repository with submission.md filled in. The course staff reads it; this lab has no autograder."
+  }
+ ],
+ "fall26": {
+  "university": "University of Pennsylvania",
+  "code": "ESE 6150",
+  "title": "RoboRacer Autonomous Racing",
+  "term": "Fall 2026",
+  "description": [
+   "This hands-on, lab-centered course is for senior undergraduates and graduate students interested in the fields of artificial perception, motion planning, control theory, and applied machine learning. It is also for students interested in the burgeoning field of autonomous driving. This course introduces the students to the hardware, software and algorithms involved in building and racing an autonomous race car.",
+   "Every week, students take two lectures and complete an extensive hands-on lab. By Week 6, the students will have built, programmed and driven a 1/10th scale autonomous race car. By Week 10, the students will have learned fundamental principles in perception, planning and control and will race using map-based approaches. In the last 6 weeks, they develop and implement advanced racing strategies, computer vision and machine learning algorithms that will give their team the edge in the race that concludes the course."
+  ],
+  "prerequisites": [
+   "C++ and Python programming",
+   "Matrix algebra",
+   "Differential equations",
+   "Signals and Systems"
+  ],
+  "details": [
+   {
+    "label": "Term",
+    "value": "Fall 2026"
+   },
+   {
+    "label": "Course",
+    "value": "ESE 6150, Section 001 (CRN 89947)"
+   },
+   {
+    "label": "Location",
+    "value": "AGH 203, Philadelphia"
+   },
+   {
+    "label": "Lectures",
+    "value": "Mon and Wed, 10:15 to 11:45 AM"
+   },
+   {
+    "label": "Recitation",
+    "value": "Friday, 12 to 1 PM, AGH 203"
+   },
+   {
+    "label": "Credit",
+    "value": "1"
+   }
+  ],
+  "registration": {
+   "note": "Permission is required for every student to register.",
+   "label": "ESE registration policies and waitlist",
+   "url": "https://www.ese.upenn.edu/registration/"
+  },
+  "attributes": [
+   "CIS Unrestricted Technical Elective (EUCU)",
+   "ESE Information & Decision Systems (EUEI)",
+   "MSE Robo Technology Elective (EMRT)"
+  ],
+  "instructor": {
+   "name": "Rahul Mangharam",
+   "role": "Professor in ESE and CIS",
+   "department": "Electrical and Systems Engineering (ESE) and Computer and Information Science (CIS), University of Pennsylvania",
+   "titles": [
+    "Director, xLAB :: Safe Autonomous Systems Laboratory",
+    "Penn Director, Safety21: the Department of Transportation National Center",
+    "Director, Autoware Center of Excellence for Autonomous Driving at Pennovation"
+   ],
+   "office": "Levine 272",
+   "lab": "Levine 279",
+   "office_hours": "Mondays, 1:45 to 2:45 PM, in Levine 279",
+   "web": "https://xlab.upenn.edu",
+   "email": "rahulm@upenn.edu",
+   "photo": "/crew/rahul-mangharam-400.webp"
+  },
+  "team": [
+   {
+    "name": "Ahmad Amine",
+    "email": "aminea@upenn.edu",
+    "photo": "/crew/ahmad-amine-400.webp"
+   },
+   {
+    "name": "Manasi Shrekhar",
+    "email": "mshrek@upenn.edu",
+    "photo": "/crew/manasi-shrekhar-168.webp"
+   },
+   {
+    "name": "Cedric Hollande",
+    "email": "cedrich@upenn.edu",
+    "photo": "/crew/cedric-hollande-400.webp"
+   },
+   {
+    "name": "Milan Manoj",
+    "email": "milanmnj@upenn.edu",
+    "photo": "/crew/milan-manoj-400.webp"
+   }
+  ],
+  "grading": [
+   {
+    "pct": 30,
+    "title": "Labs",
+    "body": "The hands-on lab each week."
+   },
+   {
+    "pct": 25,
+    "title": "Competition performance and public communication",
+    "body": "How your team does in the race, and how you share the work."
+   },
+   {
+    "pct": 20,
+    "title": "Final project",
+    "body": "An in-depth development on one of the topics of interest in autonomous racing."
+   },
+   {
+    "pct": 15,
+    "title": "TA evaluation and peer review",
+    "body": "How good a team member you are: an anonymous evaluation by your teammates, done twice in the semester. The key is to be a productive and good team member."
+   },
+   {
+    "pct": 5,
+    "title": "Final report and tutorial",
+    "body": "A 10-page document summarizing your approach to the competition and final project (software architecture, algorithms, hardware, tests), with performance results and a demo video. Write it as a tutorial, so any student can reproduce your work."
+   },
+   {
+    "pct": 5,
+    "title": "Class attendance and participation",
+    "body": "Presence in lecture and recitation, and participation in class discussions."
+   }
+  ],
+  "links": [
+   {
+    "label": "Canvas",
+    "url": "https://tinyurl.com/RoboRacer-CanvasFall2026",
+    "note": "Penn login required"
+   },
+   {
+    "label": "Ed Discussion",
+    "url": "https://tinyurl.com/RoboRacer-edFall2026",
+    "note": "Questions and announcements"
+   },
+   {
+    "label": "Schedule",
+    "url": "https://tinyurl.com/RoboRacer-Schedule-Fall2026",
+    "note": "The outline sheet behind the table below"
+   },
+   {
+    "label": "Lab templates",
+    "url": "https://github.com/f1tenth",
+    "note": "One template repository per lab on GitHub"
+   }
+  ],
+  "source": "Lecture 1 slides (instructor, course team, grading, logistics) and the Penn registrar entry for ESE 6150 section 001 (description, prerequisites, attributes), read 2026-11-29."
  }
 }

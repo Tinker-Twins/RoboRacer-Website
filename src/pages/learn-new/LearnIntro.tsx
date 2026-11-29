@@ -30,7 +30,7 @@ function Checklist({ title, items, tone }: { title: string; items: string[]; ton
 export default function LearnIntro() {
   const docs = useOutletContext<LearnDocsFile>();
   const { intro, meta } = docs;
-  const modules = docs.nav.find((g) => g.group === "Modules")?.items ?? [];
+  const modules = docs.outline;
 
   return (
     <DocPage toc={TOC}>
@@ -49,12 +49,12 @@ export default function LearnIntro() {
         </div>
       </DocSection>
 
-      <DocSection id="intro-path" title="Course path" lead="Seven modules. Open one to see its lectures, tutorials and labs.">
-        <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      <DocSection id="intro-path" title="Course path" lead={`${docs.outline.length} modules. Open one to see its lectures, tutorials and labs.`}>
+        <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
           {modules.map((m) => (
-            <li key={m.to}>
+            <li key={m.id}>
               <Link
-                to={m.to}
+                to={`/learn-new/${m.slug}`}
                 className="group block h-full rounded-media border border-ink-950/10 bg-paper-50 p-4 transition-colors hover:border-rr-violet hover:bg-paper-100"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-ink-950/15 bg-paper-50 font-mono text-body font-semibold text-text-strong">
