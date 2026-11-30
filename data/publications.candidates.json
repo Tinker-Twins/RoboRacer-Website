@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-21",
+  "updated": "2026-11-30",
   "items": [
     {
       "id": "koirala-2024-f1tenth",
@@ -2647,6 +2647,273 @@
       "url": "https://www.semanticscholar.org/paper/685a7aaeafcec81ae0f748a3e81fc203fe83ee5a",
       "pdf": "https://doi.org/10.1109/access.2026.3702246",
       "abstract": "Future Cooperative Intelligent Transport Systems (C-ITSs) will impose stringent requirements on 6G mobile networks in terms of latency, data rate, and reliability. These requirements must be met in rapidly changing wireless channel conditions. Hence, their fulfillment requires rigorous and reproducible testing environments that enable a seamless transition from simulation to real-world deployment. However, existing testbeds and simulation environments either lack physical realism or fail to scale cost-effectively, hindering comprehensive C-ITS evaluation. To overcome these limitations, we implement the concept of a Digital Triplet, comprising three complementary layers: a full-scale real-world test field, a co-simulation environment for integrating additional simulated entities, and a scaled-down replica of the test field. This architecture enables reliable, reproducible, and scalable testing of future 6G-enabled C-ITS applications across different levels of abstraction. We demonstrate the applicability of the Digital Triplet through multiple case studies. For remote driving, we deploy and optimize a low-latency video streaming system and simulate a mmWave communication channel incorporating Reconfigurable Intelligent Surfaces (RISs). An up to 74% reduced median Glass-to-Glass (G2G) latency is achieved in a mobile network compared to related work using a local network. Moreover, emulating real-world vehicle localization in the scaled test field enables the implementation of cross-domain Nonlinear Model Predictive Control (NMPC)-based vehicular platooning. Finally, we evaluate the NMPC platooning controller in both decentralized (on-vehicle) and centralized (edge cloud) configurations. The results highlight the strong potential of the Digital Triplet to accelerate the development and validation of C-ITS applications within future 6G networks. Video abstract: tiny.cc/digitaltriplet"
+    },
+    {
+      "id": "clement-2026-roboracer",
+      "title": "RoboRacer Arena: Specification-Driven Track Construction for Autonomous Racing",
+      "authors": [
+        "Mihaela-Larisa Clement",
+        "A. Poks",
+        "E. Bartocci"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "sim-to-real",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "semanticscholar",
+      "notes": "relevance score 6",
+      "arxiv": "2608.23040",
+      "url": "https://www.semanticscholar.org/paper/92305b9a1cec0f084dfbfedbde2756e76008de53",
+      "abstract": "Learning-based autonomous racing relies on diverse training environments, yet constructing a new track requires geometric design, validation, and simulation-asset generation. This coupling makes track geometry difficult to vary systematically during policy training and evaluation. To address this limitation, we present RoboRacer Arena, a specification-driven pipeline that exposes track geometry as an explicit experimental variable. Starting from natural-language requirements, a seeded coverage-guided constructor generates closed-loop layouts, validates the exported occupancy maps, and automatically builds the corresponding Isaac Sim environments. The same interface admits recorded maps and scaled circuits, yielding an initial reference collection of 130 tracks. Across our evaluation, RoboRacer Arena achieves the highest valid-map generation rate among the tested construction procedures under their respective computational budgets and converts eight benchmark maps into simulation assets in less than 2.5 seconds each. We further reconstruct the RoboRacer vehicle as a CAD and USD asset and use it for parallel residual-policy training and deployment on the physical platform. In physical experiments, policies trained with RoboRacer Arena complete ten consecutive laps at command settings up to four times the nominal training speed. These results demonstrate that explicit track requirements can be connected to validated simulation assets and physical evaluation within a reproducible autonomous-racing workflow."
+    },
+    {
+      "id": "ganguli-2026-f1tenth",
+      "title": "F1Tenth.jl",
+      "authors": [
+        "Prateek Ganguli"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "venue_short": "Zenodo (CERN European Organization fo...",
+      "type": "conference",
+      "tags": [
+        "sim-to-real",
+        "perception-estimation"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "openalex",
+      "notes": "relevance score 5",
+      "doi": "10.5281/zenodo.24285206",
+      "url": "https://doi.org/10.5281/zenodo.24285206",
+      "pdf": "https://doi.org/10.5281/zenodo.24285206",
+      "abstract": "F1Tenth.jl is an F1TENTH simulator in Julia. It is a port of the Python f1tenth_gym, and it keeps the API of the Python code. It simulates one real F1TENTH car, ForzaETH's NUC5, from published values: Magic Formula tires with a friction ellipse, the low-level actuator chain of the car (command limiter, steering servo and VESC speed loop), and its Hokuyo UST-10LX LiDAR as its specification describes it.",
+      "institutions": [
+        "University of North Carolina at Chapel Hill"
+      ]
+    },
+    {
+      "id": "clement-2026-roboracer-2",
+      "title": "RoboRacer Arena: Scaling High-Fidelity Autonomous Racing in Isaac Sim",
+      "authors": [
+        "Mihaela-Larisa Clement",
+        "A. Poks",
+        "E. Bartocci"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "semanticscholar",
+      "notes": "relevance score 4",
+      "doi": "10.48550/arxiv.2608.23040",
+      "url": "https://www.semanticscholar.org/paper/04ef3e29f948ee4f8dcc738b600f14bbc57e3ac0"
+    },
+    {
+      "id": "sarantinoudis-2026-new",
+      "title": "A new open-source RoboRacer simulator using ROS2 and Gazebo",
+      "authors": [
+        "Nikolaos Sarantinoudis",
+        "Nikolaos I. Vitzilaios",
+        "G. Arampatzis"
+      ],
+      "year": 2026,
+      "venue": "IEEE Robotics and Automation Practice",
+      "venue_short": "IEEE Robotics and Automation Practice",
+      "type": "conference",
+      "tags": [
+        "systems-platform",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "semanticscholar",
+      "notes": "relevance score 3",
+      "doi": "10.1109/rap.2026.3752754",
+      "url": "https://www.semanticscholar.org/paper/fab67da5b8a9829f0deee0e9ada3c624d162b236"
+    },
+    {
+      "id": "martin-2026-zero",
+      "title": "Zero-Shot Sim-to-Real Transfer of a Reinforcement Learning Policy for Autonomous Racing",
+      "authors": [
+        "Nico Märtin",
+        "J. Schoeman",
+        "Li-Jun Zhang"
+      ],
+      "year": 2026,
+      "venue": "2026 Society for Automation, Instrumentation, Mechatronics and Computer Engineering (SAIMC) International Interdisciplinary Summit for Progress, Innovation, Research and Excellence (INSPIRE) Conference (SAIMC-INSPIRE)",
+      "venue_short": "SAIMC-INSPIRE",
+      "type": "conference",
+      "tags": [
+        "systems-platform",
+        "sim-to-real",
+        "reinforcement-learning"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "semanticscholar",
+      "notes": "relevance score 3",
+      "doi": "10.1109/saimc-inspire70184.2026.11772941",
+      "url": "https://www.semanticscholar.org/paper/b0d6e90de07089f3188eddf045f0fc0765b6f737",
+      "abstract": "Autonomous racing near the limits of vehicle dynamics is a demanding testbed for deploying reinforcement learning (RL) policies on physical hardware. While recent work has demonstrated successful sim-to-real transfer on scaled platforms, deployments typically rely on external motion capture for ground-truth state estimation. This work addresses the simto-real gap for a proximal policy optimisation (PPO) agent deployed zero-shot (without later real-world policy fine-tuning) on a 1:10-scale RoboRacer vehicle utilising only onboard sensing and relying on particle-filter localisation. The training pipeline is built around a system-identified vehicle model with Pacejka tyre and actuator dynamics, per-episode domain randomisation derived from real-world measurements, observation noise, decision-timing jitter, and conditioning for action policy smoothness (CAPS) regularisation. A six-configuration ablation study, evaluated across a Python simulator, a Robot Operating System 2 (ROS 2) bridge replicating the full communication and particle-filter stack, and the physical vehicle, shows that each technique helps transfer the final policy. The proposed agent is the only configuration to complete the full benchmark across all three environments, achieving a real-world lap time of 8.57 ± 0.13 s, within 20 percent of the theoretical minimum-time."
+    },
+    {
+      "id": "he-2026-at",
+      "title": "At the Limit: Autonomous Vehicle Drifting under Generative Policies",
+      "authors": [
+        "Jie He",
+        "Meixun Qu",
+        "Cheng Hu",
+        "Lei Xie",
+        "Ezio Bartocci",
+        "Radu Grosu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "reinforcement-learning",
+        "sim-to-real",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2611.33040",
+      "url": "https://doi.org/10.48550/arxiv.2611.33040",
+      "pdf": "https://arxiv.org/pdf/2611.33040",
+      "abstract": "Autonomous drifting requires agile control despite tire-force saturation and highly nonlinear vehicle dynamics. We propose an online reinforcement learning method for flow policies that combines stochastic differential equation (SDE) sampling for exploration with value-based policy optimization. This method supports both training from scratch and fine-tuning a policy pretrained on expert demonstrations. After training, control actions can be generated using either SDEs or ordinary differential equations (ODEs). Experiments on circular and eight-shaped drifting in an F1TENTH digital twin platform show that both training strategies can achieve effective real-time drift control, with tighter tracking, higher success rates, and better robustness under noisy conditions.",
+      "institutions": [
+        "TU Wien",
+        "Zhejiang University"
+      ]
+    },
+    {
+      "id": "borquez-2026-confidence",
+      "title": "Confidence-Modulated Safety Filtering for End-to-End Policies",
+      "authors": [
+        "Javier Borquez",
+        "Jaime F. Fisac"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "control-mpc",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2610.40922",
+      "url": "https://doi.org/10.48550/arxiv.2610.40922",
+      "pdf": "https://arxiv.org/pdf/2610.40922",
+      "abstract": "End-to-end policies, from task-specific controllers to robot foundation models, learn complex behavior from raw observations but are not guaranteed to remain safe, so they are often wrapped in a safety filter. The resulting system operates under two domains: the filter's operational design domain (ODD), where its assumptions hold and safety is certified, and the policy's competence domain, where it is reliable. Filters typically fix their conservativeness regardless of the policy's competence, trading performance inside the ODD against margin beyond it. We ask whether the policy's confidence should set that level, and propose a filter-agnostic pipeline that modulates it at runtime: inside the ODD, where every setting is safe, confidence buys performance; beyond it, low confidence adds margin, which helps when it flags where the filter's model fails. Preliminary F1TENTH simulations, where this holds, show the modulated filter combining the strengths of permissive and conservative filters.",
+      "institutions": [
+        "Princeton University"
+      ]
+    },
+    {
+      "id": "sarantinoudis-2026-creating",
+      "title": "Creating and Importing Environments",
+      "authors": [
+        "Nikolaos Sarantinoudis"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "venue_short": "Zenodo (CERN European Organization fo...",
+      "type": "journal",
+      "tags": [
+        "systems-platform",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.5281/zenodo.24056294",
+      "url": "https://doi.org/10.5281/zenodo.24056294",
+      "pdf": "https://doi.org/10.5281/zenodo.24056294",
+      "abstract": "Supplementary guide accompanying “A new open-source RoboRacer simulator using ROS2 and Gazebo”. It explains occupancy-map creation, conversion to STL meshes using map2gazebo, and the configuration of custom Gazebo environments.",
+      "institutions": [
+        "Technical University of Crete"
+      ]
+    },
+    {
+      "id": "rajagopal-2026-fastfunnels",
+      "title": "FASTFUNNELS: Agile Multi Robot Navigation in Narrow Spaces via Adaptive Dynamic Funnels",
+      "authors": [
+        "Vignesh Rajagopal",
+        "Rohan Chandra"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "control-mpc",
+        "reinforcement-learning",
+        "safety"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2611.09005",
+      "url": "https://doi.org/10.48550/arxiv.2611.09005",
+      "pdf": "https://arxiv.org/pdf/2611.09005",
+      "abstract": "We focus on the problem of high-speed multi-robot navigation in cluttered spaces with tight spatial constraints. A key challenge is balancing safety with agility, as existing methods often trade one for the other (slowing down near a bottleneck to avoid collisions versus failing to swerve in time at high speeds), especially for car-like systems. Our approach belongs to the family of formation control methods, in which Ackermann-steering agents coordinate while navigating tight spaces. However, current formation control techniques rely on rigid, pre-defined shapes and transitions that depend on initial conditions, the environment, and vehicle dynamics, and are impractical to maintain at high speeds. For example, agents passing through a small gap must first form a square, transform into a line using analytical equations, and then return to a square. In contrast, our approach is inspired by a droplet of water that continuously adapts its shape to the space it flows through without slowing down. We propose a hierarchical algorithm in which, at the high level, a reinforcement learning policy produces a dynamic, blob-like elliptical patch that morphs its shape in real time, squeezing, stretching, and orienting itself around obstacles and through tight spaces. At the low level, the robots are controlled via distributed model predictive control (DMPC) to stay inside the patch, which acts as a soft forcing function, while avoiding collisions with each other. We evaluate our approach, FastFunnels, on simulated F1TENTH racing cars across 14 scenarios with N=1 to N=6 robots, averaged over 20 trials each. FastFunnels achieves an 89% completion rate at 7.73 m/s, while all baselines either fail to complete the track or succeed only at very low speeds (0.07-1.79 m/s, about 40% completion rate)."
+    },
+    {
+      "id": "chetty-2026-blind",
+      "title": "Blind Counter-Steer Correction of Oversteer for Autonomous Wheeled Vehicles",
+      "authors": [
+        "Brandon Chetty",
+        "H. Jordaan",
+        "B. D. Evans"
+      ],
+      "year": 2026,
+      "venue": "2026 Society for Automation, Instrumentation, Mechatronics and Computer Engineering (SAIMC) International Interdisciplinary Summit for Progress, Innovation, Research and Excellence (INSPIRE) Conference (SAIMC-INSPIRE)",
+      "venue_short": "SAIMC-INSPIRE",
+      "type": "conference",
+      "tags": [
+        "systems-platform",
+        "control-mpc",
+        "reinforcement-learning"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-11-30",
+      "source": "semanticscholar",
+      "notes": "relevance score 2",
+      "doi": "10.1109/saimc-inspire70184.2026.11772852",
+      "url": "https://www.semanticscholar.org/paper/3c6daea0e313b2ff623daeb96ded03463cef39f0",
+      "abstract": "Counter-steering (or opposite-lock) is a control technique employed in advanced motor vehicle manoeuvres, where a driver manages oversteer by steering into the slide. Drivers are able to intuitively correct oversteer in this manner, regardless of the vehicle type. This paper presents a motion-based blind counter-steering controller that detects and corrects oversteer using only observable yaw-rate kinematics. No knowledge of friction, terrain, or vehicle dynamics is required. Validation through simulation and hardware experiments on the RoboRacer (a 3 kg Ackermann race-car) and Voyager (a 34 kg differential-drive robot), using identical controller parameters on both platforms, demonstrates that kinematic-only operation yields robustness to the unknowns that limit conventional stability systems, across the tested envelope."
     }
   ]
 }
