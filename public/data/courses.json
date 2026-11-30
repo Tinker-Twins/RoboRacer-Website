@@ -8,7 +8,7 @@
     "lms_url_note": "TODO(content): the Open edX portal URL once it is public (Cedric)",
     "contact": "contact@roboracer.ai",
     "teach_subject": "Teaching the RoboRacer course",
-    "slack_url": "https://join.slack.com/t/robo-racer/shared_invite/zt-47c2yt7if-BGnqzoPjipFh1HwiDazE3Q",
+    "slack_url": "https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw",
     "coursekit_url": "https://f1tenth-coursekit.readthedocs.io/en/latest/",
     "start_here_url": "https://f1tenth-coursekit.readthedocs.io/en/latest/getting_started/index.html",
     "syllabus_url": "https://f1tenth-coursekit.readthedocs.io/en/latest/introduction/syllabus.html",
@@ -192,7 +192,7 @@
     },
     "ask": {
       "label": "Ask in Slack",
-      "href": "https://join.slack.com/t/robo-racer/shared_invite/zt-47c2yt7if-BGnqzoPjipFh1HwiDazE3Q"
+      "href": "https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw"
     },
     "not_found": {
       "title": "No such course",

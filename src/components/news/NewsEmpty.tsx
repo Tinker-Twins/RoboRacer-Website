@@ -1,7 +1,7 @@
 import Button from "../ui/Button";
 
 const SLACK_URL =
-  "https://join.slack.com/t/robo-racer/shared_invite/zt-47c2yt7if-BGnqzoPjipFh1HwiDazE3Q";
+  "https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw";
 
 type NewsEmptyProps = {
   /** "empty" = the file holds no item; "error" = the file did not load. */
