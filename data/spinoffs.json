@@ -1,7 +1,109 @@
 {
-  "note": "About page, section 'Related platforms' (was 'Spinoffs'; Cedric, 2026-09-26: Quanser is not a spinoff, so the section names how each platform relates to RoboRacer). Nothing here is in the roboracer-content skill yet; 'status' records that and is not rendered (verify tags left the site, Cedric 2026-09-25). 'what' and 'origin' are our own words, drafted from the first-party pages in 'source' and 'evidence'; never paste their copy. An 'origin' that starts with TODO(content) is not rendered, but the entry is. 'entries' render on /about; 'candidates' do not render until Cedric moves them into 'entries'. Each entry's feature shows three images from public/media/spinoffs: 'logo' (the company's mark beside the name), 'car' (its car, the main visual, linking to the car's page) and 'preview' (our own 1280x800 capture of its homepage, framed as a browser window that links to 'url'). Rule 8 exception: Cedric, 2026-09-25, asked to feature Neobotics and Quanser with their logo, car and a preview of their website ('embed their website, summarized'), so these images come from neobotics.org and quanser.com; permission status 'Cedric-directed; company not yet asked'. Every image has a provenance row in docs/ASSET_MANIFEST.md (section 'About: spinoff features'). An image field left null or absent drops that slot.",
-  "updated": "2026-09-26",
+  "note": "About page, section 'Related platforms' (was 'Spinoffs'; Cedric, 2026-09-26: Quanser is not a spinoff, so the section names how each platform relates to RoboRacer). Nothing here is in the roboracer-content skill yet; 'status' records that and is not rendered (verify tags left the site, Cedric 2026-09-25). 'what' and 'origin' are our own words, drafted from the first-party pages in 'source' and 'evidence'; never paste their copy. An 'origin' that starts with TODO(content) is not rendered, but the entry is. 'entries' render on /about; 'candidates' do not render until Cedric moves them into 'entries'. Each entry's feature shows three images from public/media/spinoffs: 'logo' (the company's mark beside the name), 'car' (its car, the main visual, linking to the car's page) and 'preview' (our own 1280x800 capture of its homepage, framed as a browser window that links to 'url'). Rule 8 exception: Cedric, 2026-09-25, asked to feature Neobotics and Quanser with their logo, car and a preview of their website ('embed their website, summarized'), so these images come from neobotics.org and quanser.com; permission status 'Cedric-directed; company not yet asked'. Every image has a provenance row in docs/ASSET_MANIFEST.md (section 'About: spinoff features'). An image field left null or absent drops that slot. 'video' (a YouTube video, with our local copy of its thumbnail as 'poster') takes the main visual slot instead of 'car': it plays muted and looped in place once the feature is in view, with a sound toggle and a caption beside it; under reduced motion, before it mounts and if the embed fails, the poster shows with a click-to-play button. 'results' records results we were given and how each checks against our own race data; it is not rendered (the rendered sentence is in 'origin'), and a 'check' starting with TODO(content) marks a result left out of the page until Cedric decides. Dzik Autonomous Racing, Cedric, 2026-10-20: feature the team here with its autonomous lap video playing; that extends the rule 8 exception above to Dzik's logo, our capture of its homepage and the video's thumbnail (manifest SP-08 to SP-10; Cedric-directed, 2026-10-20; team not yet asked). 'links' (label and url) adds text links under the car link for what else the entry sells or runs ('Order the power board'). Ambimat Electronics, Rahul Mangharam via Cedric, 2026-11-17: listed as an official vendor for RoboRacer (Cedric: 'an', not 'the'), with its logo, its kit photo and our capture of roboracer.ambimat.com (manifest SP-11 to SP-13; requested by Rahul with Ambimat's Neel Shah in the thread; the files not yet cleared with Neel by name). Order of 'entries' (Cedric, 2026-11-17): Dzik first because its video is the strongest opener, then Neobotics, Ambimat, Quanser.",
+  "updated": "2026-11-17",
   "entries": [
+    {
+      "name": "Dzik Autonomous Racing",
+      "kind": "team",
+      "label": "independent team",
+      "what": "A two-person team from Warsaw, Poland. Since 2025 its 1/8-scale cars race professional RC drivers on asphalt: human against AI.",
+      "origin": "A competitor team. Won the 21st competition, at IROS 2024 in Abu Dhabi, after second places at ICRA 2022, the Lausitzring in 2022 and ICRA 2024.",
+      "since": 2018,
+      "url": "https://dzik.racing/",
+      "logo": {
+        "src": "/media/spinoffs/spinoff-dzik-icon-96.webp",
+        "width": 106,
+        "height": 96,
+        "alt": "Dzik Autonomous Racing logo",
+        "source": "https://dzik.racing/images/logo.png (the hero mark on https://dzik.racing/)"
+      },
+      "car": null,
+      "video": {
+        "youtube_id": "_RUCcjT7fVQ",
+        "title": "Dzik Autonomous Racing: an autonomous lap at Ruda Śląska, October 4, 2026",
+        "url": "https://www.youtube.com/watch?v=_RUCcjT7fVQ",
+        "channel": "Dzik Autonomous Racing",
+        "channel_url": "https://www.youtube.com/@dzik.racing",
+        "eyebrow": "autonomous lap · Ruda Śląska, Poland · Oct 4, 2026",
+        "caption": "The car drives itself. No driver, no remote control.",
+        "poster": {
+          "src": "/media/spinoffs/spinoff-dzik-lap-poster-960.webp",
+          "width": 960,
+          "height": 540,
+          "alt": "An outdoor asphalt RC track around a grass island, the small autonomous car on its far side, a drivers' stand and trees behind",
+          "source": "the video's YouTube thumbnail, https://i.ytimg.com/vi/_RUCcjT7fVQ/maxresdefault.jpg"
+        }
+      },
+      "preview": {
+        "src": "/media/spinoffs/spinoff-dzik-site-960.webp",
+        "width": 960,
+        "height": 600,
+        "alt": "The dzik.racing homepage: a boar's head mark over the headline 'Dzik Autonomous Racing' and the line '3 first places, 3 second places' on a dark grid",
+        "source": "our capture of https://dzik.racing/ at 1280x800, 2026-10-20"
+      },
+      "results": [
+        {
+          "year": 2024,
+          "place": 1,
+          "event": "IROS",
+          "where": "Abu Dhabi, UAE",
+          "check": "confirmed: news.json iros2024-abudhabi-dzik-ultimate-wins, from the organizers' newsletter of 2024-10-21 (gold Dzik Ultimate, silver Scuderia Segfault, bronze ForzaETH); the 21st competition per events_map.json"
+        },
+        {
+          "year": 2024,
+          "place": 2,
+          "event": "ICRA",
+          "where": "Yokohama, Japan",
+          "check": "consistent: news.json icra2024-yokohama-vaul-wins has VAUL winning the 15th competition and Dzik winning the other semi-final (TU Wien's post); no source of ours names the runner-up outright"
+        },
+        {
+          "year": 2022,
+          "place": 2,
+          "event": "ADAC event",
+          "where": "Lausitzring, Germany",
+          "check": "consistent: our record of the race (events_map.json germany2022, the 'F1TENTH Autonomous Grand Prix Germany 2022', Aug 20-21) holds only ETH Zürich's post that ForzaETH won; no results page survives and no runner-up is recorded"
+        },
+        {
+          "year": 2022,
+          "place": 2,
+          "event": "ICRA",
+          "where": "Philadelphia, USA",
+          "check": "confirmed: news.json icra2022-philadelphia-scatterbrain-wins, from the archived race site's bracket (ScatterBrain beat Dzik 2-0 in the in-person final of the tenth competition)"
+        },
+        {
+          "year": 2019,
+          "place": 1,
+          "event": "ES Week",
+          "where": "New York, USA",
+          "check": "TODO(content): our record of this race (Columbia 2019, the fifth competition: https://f1tenth.github.io/columbia2019.html and news.json columbia2019-fifth-competition) published time trials only. Dzik (Polish Academy of Sciences) is ranked 1 in the Open class at 5.84 s as its only car; SeoulTech and Unimore topped the ten-car Restricted class at 8.4 s; no head-to-head result exists. Count it as a win? Left out of the page until Cedric says."
+        },
+        {
+          "year": 2018,
+          "place": 1,
+          "event": "ES Week",
+          "where": "Turin, Italy",
+          "check": "TODO(content): our record (news.json esweek2018-torino-calvin-wins, https://f1tenth.github.io/torino2018.html) credits team CALVIN from Warsaw: Maciej Dziubiński and Karol Majek on the old race page, with Łukasz Sztyber named in Karol Majek's video. Dzik counts the win as its own. Credit it to Dzik? Left out of the page until Cedric says."
+        }
+      ],
+      "status": "verify",
+      "source": "https://dzik.racing/",
+      "named_by": "Cedric, 2026-10-20",
+      "evidence": [
+        {
+          "url": "https://dzik.racing/",
+          "says": "Based in Warsaw, Poland. Team: Łukasz and Monika Sztyber. Started in 2018 with the Udacity Self-Driving Car Engineer nanodegree; raced F1TENTH, now RoboRacer, indoors at robotics conferences ('F1TENTH / RoboRacer · 2018 to 2024', six podiums: 1st IROS 2024 Abu Dhabi, 2nd ICRA 2024 Yokohama, 2nd ADAC event 2022 Lausitzring, 2nd ICRA 2022 Philadelphia, 1st ES Week 2019 New York, 1st ES Week 2018 Turin). Since 2025 ('Human vs AI'): the cars race in the 1/8 RC class against a professional human driver, indoors or out, on asphalt. Cars Dzik1 and Dzik2 on a PlatformSworkz S35-GT2E chassis with a custom carbon frame."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=_RUCcjT7fVQ",
+          "says": "'2026.10.04 | Autonomous Racing | Ruda Śląska | track perspective (center)', channel Dzik Autonomous Racing (@dzik.racing), 26 s, 1920x1080, uploaded 2026-10-07, public and embeddable. A trackside camera follows one small car around an outdoor asphalt RC track."
+        },
+        {
+          "url": "docs/content/teams.sheet.json",
+          "says": "RoboRacer_Teams_DB: 'Dzik One', affiliation Independent, Poland; attended ICRA 2024, IROS 2024, ICRA 2025 and IV 2025; no-show at ICRA 2026."
+        }
+      ],
+      "note": "Cedric, 2026-10-20: add Dzik to Related platforms with its autonomous lap video playing in the feature, an unmute control, a clear line that the car drives itself, and a brief mention of its results (from his screenshot of dzik.racing/#about). The results are checked one by one in 'results'; the 2018 and 2019 wins are left out of 'origin' until Cedric decides (see their TODO(content)). Not rendered either: dzik.racing says its F1TENTH/RoboRacer years end in 2024, while the Teams DB lists 'Dzik One' at ICRA 2025 and IV 2025. 'since' is the year the team says it started (2018). Its logo, homepage capture and video poster come from dzik.racing and YouTube at Cedric's direction (manifest SP-08 to SP-10; team not yet asked)."
+    },
     {
       "name": "Neobotics",
       "kind": "company",
@@ -59,6 +161,74 @@
         }
       ],
       "note": "Source: Cedric, 2026-09-24 (named Neobotics as a spinoff), alongside the first-party pages in evidence. No public page says Neobotics grew out of RoboRacer; the sourced link is the rules compatibility and the VTC 2026 co-organization. If the founders came out of the BU F1TENTH Grand Prix (Nov 2024) or the BU F1TENTH student club, say so and the origin line can carry it. Cedric, 2026-09-25: show their car, logo and a preview of their website; the logo, car photo and homepage capture come from neobotics.org at his direction (permission: Cedric-directed; Neobotics not yet asked). The NeoRacer paper (arXiv 2607.26855) carries arXiv's non-exclusive licence, not CC BY, so no figure is taken from it."
+    },
+    {
+      "name": "Ambimat Electronics",
+      "kind": "company",
+      "label": "official vendor",
+      "what": "An electronics company in Ahmedabad, India, since 1982. It makes the RoboRacer power board and sells ready-built cars as the RoboRacer Core Kit.",
+      "origin": "An official vendor for RoboRacer. It designed the power board with Penn's xLAB in 2024.",
+      "since": null,
+      "url": "https://roboracer.ambimat.com/",
+      "logo": {
+        "src": "/media/spinoffs/spinoff-ambimat-icon-48.webp",
+        "width": 53,
+        "height": 48,
+        "alt": "Ambimat Electronics logo",
+        "source": "the red triangle mark of https://ambimat.com/wp-content/uploads/2017/07/ambimat-logo.png (209x48, the header logo of ambimat.com, roboracer.ambimat.com and orders.ambimat.com), at its native 48 px; no larger or vector file is public"
+      },
+      "car": {
+        "src": "/media/spinoffs/spinoff-ambimat-kit-1260.webp",
+        "width": 1260,
+        "height": 700,
+        "alt": "A RoboRacer car built by Ambimat, seen from the front without its body: an orange-capped lidar, a Jetson computer and the power board on a deck over blue suspension arms",
+        "name": "RoboRacer Core Kit",
+        "url": "https://roboracer.ambimat.com/autonomous-racing-robotics-kit.html",
+        "source": "https://roboracer.ambimat.com/assets/img/roboracer-core-kit-cutout.png (600x800, the hero image of https://roboracer.ambimat.com/): the car at its native size on a 1260x700 clear canvas with a soft ground shadow added, centred in the canvas's left 3:2 so the 16:9 stage keeps it clear of the site window and the stacked stage centres it"
+      },
+      "links": [
+        {
+          "label": "Order the power board",
+          "url": "https://orders.ambimat.com/"
+        }
+      ],
+      "preview": {
+        "src": "/media/spinoffs/spinoff-ambimat-site-960.webp",
+        "width": 960,
+        "height": 600,
+        "alt": "The roboracer.ambimat.com homepage: the Ambimat Electronics header and menu over the headline 'RoboRacer Core Kit', a description of the kit and the car beside it",
+        "source": "our capture of https://roboracer.ambimat.com/ at 1280x800, 2026-11-17"
+      },
+      "status": "published",
+      "source": "https://roboracer.ambimat.com/",
+      "named_by": "Rahul Mangharam, Slack (relayed by Cedric, 2026-11-17)",
+      "evidence": [
+        {
+          "url": "Slack, Rahul Mangharam to Neel Shah (Ambimat), pasted by Cedric 2026-11-17",
+          "says": "'Let's list Ambimat in Related Platforms in the About page ... You are the official vendor for RoboRacer. List at the top.' Neel Shah then gave orders.ambimat.com as the shop and asked that the official BOM point there for the power board; Rahul: 'Cedric and Ayagoz can update the site and docs.'"
+        },
+        {
+          "url": "https://roboracer.ambimat.com/",
+          "says": "RoboRacer Core Kit: a fully assembled, pre-tested 1:10-scale vehicle (Jetson Orin Nano Super, Hokuyo 2D LiDAR, TRAMPA VESC 6 MkVI, the Ambimat AE170 power distribution board, Traxxas Slash 4X4 Brushless chassis). Core Kit and Core Kit Pro (the Pro adds software setup and 60 days of remote support) are sold against an emailed quotation, not an online checkout. Ambimat calls itself 'an official and authorised supplier of RoboRacer / F1TENTH kits'. The hero image is captioned as a reference image of an earlier chassis."
+        },
+        {
+          "url": "https://orders.ambimat.com/",
+          "says": "The shop: ten products, the RoboRacer Core Kit and Core Kit Pro (quote by email) and eight RoboRacer Power Board listings (single or pack of three, RoHS or not, standard or high current) with an online checkout."
+        },
+        {
+          "url": "https://ambimat.com/",
+          "says": "'Ambimat Electronics has offered engineering services to the leading PSUs as well as private sector companies and startups in India since 1982.' Address: Ahmedabad 380015, Gujarat, India."
+        },
+        {
+          "url": "https://github.com/f1tenth/f1tenth_powerboard_v10",
+          "says": "Powerboard v10 design files and manual: 'Developed by a collaboration between Ambimat Electronics and the University of Pennsylvania.' The board files are named AE170_PDU_02.04; the shop's render of the board is marked 'MARCH - 24'."
+        },
+        {
+          "url": "public/data/news.json power-board-2024",
+          "says": "Rahul Mangharam's post of 2024-02-14 invited the community into a shared order for the new power board from Ambimat Electronics and Penn's xLAB; the newsletter of 2024-09-24 says Ambimat 'in collaboration with University of Pennsylvania-X Lab has designed the Power Supply Board'."
+        }
+      ],
+      "note": "Cedric, 2026-11-17, after reviewing the card on localhost: the order is Dzik (the video leads), Neobotics, Ambimat, Quanser, so Ambimat is third; and the wording is 'an official vendor', never 'the official vendor'. Before that: Rahul Mangharam, Slack (pasted by Cedric, 2026-11-17): list Ambimat under Related platforms, at the top, as the official vendor for RoboRacer (Cedric's order and wording above replace both); Neel Shah of Ambimat is in the thread and asked for the listing and the BOM link, and will link back to roboracer.ai. 'what' and 'origin' are our own words from the pages in evidence. No price is on the card: the shop's prices change and the news item left them out too. 'since' stays null: the label reads 'official vendor' and 'since 1982' beside it would date the vendor role, not the company (1982 is in 'what'). The kit photo is Ambimat's own hero cutout, which their page captions as a reference image of an earlier chassis; current kits use the Traxxas Slash 4X4 Brushless. Images come from Ambimat's sites (manifest SP-11 to SP-13): requested by Rahul with Ambimat in the thread; Neel has not yet been asked for these files by name, nor for a vector logo (the public one is 48 px tall)."
     },
     {
       "name": "Quanser",

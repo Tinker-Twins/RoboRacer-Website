@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Tutorial on Reinforcement Learning for Roboracer: autonomous racing from simulation to the physical 1:10 scale vehicle." />
+  <meta name="keywords" content="Reinforcement Learning, Roboracer, F1TENTH, Autonomous Racing, Sim-to-Real, Model Predictive Control, Robot Learning, ROS 2" />
+  <title>RL for Roboracer | Reinforcement Learning for Autonomous Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  <link rel="icon" href="/logo-square.svg" type="image/svg+xml" />
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  }
+};
+</script>
+
+<script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  async>
+</script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.2c2-1.1 4.4-1.1 6.3 0v13.6c-1.9-1.1-4.3-1.1-6.3 0V5.2Z"/>
+      <path d="M20 5.2c-2-1.1-4.4-1.1-6.3 0v13.6c1.9-1.1 4.3-1.1 6.3 0V5.2Z"/>
+    </symbol>
+    <symbol id="icon-slides" viewBox="0 0 24 24" fill="none">
+      <rect x="3.5" y="4" width="17" height="16" rx="2" fill="#FBBC04" opacity="0.16"/>
+      <rect x="3.5" y="4" width="17" height="16" rx="2" stroke="#EA8600" stroke-width="1.5"/>
+      <rect x="6.5" y="7.2" width="11" height="6.2" rx="0.6" stroke="#EA8600" stroke-width="1.4"/>
+      <path d="M6.5 16.6h5.5M6.5 19h8" stroke="#EA8600" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-colab" viewBox="0 0 24 24" fill="none">
+      <circle cx="8.7" cy="12" r="5.3" stroke="#F9AB00" stroke-width="3.2"/>
+      <circle cx="15.3" cy="12" r="4" stroke="#E8710A" stroke-width="3.2"/>
+    </symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5 8 4.5 12l4 4M15.5 8l4 4-4 4M13.5 6 10.5 18"/>
+    </symbol>
+    <symbol id="icon-read" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.5 3.5h7.4L18.5 8.6V20.5h-12V3.5Z"/>
+      <path d="M13.6 3.5V8.6h4.9"/>
+      <path d="M9 13.2h6.2M9 16.4h6.2"/>
+    </symbol>
+    <symbol id="icon-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.4" y="4.6" width="17.2" height="14.8" rx="2.2"/>
+      <path d="M7.3 9.6 10.4 12l-3.1 2.4"/>
+      <path d="M12.3 14.4h4.2"/>
+    </symbol>
+    <symbol id="icon-deploy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.3 15.5 5.8 10a2 2 0 0 1 1.9-1.4h8.6A2 2 0 0 1 18.2 10l1.5 5.5"/>
+      <rect x="3" y="15.5" width="18" height="3.6" rx="1.4"/>
+      <circle cx="7.6" cy="19.4" r="1.3" fill="currentColor" stroke="none"/>
+      <circle cx="16.4" cy="19.4" r="1.3" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M13.2 2 4.6 13.6a1 1 0 0 0 .8 1.6h5.1l-1.1 6.4a1 1 0 0 0 1.78.78L19.4 10.4a1 1 0 0 0-.78-1.62h-5.1l1.1-6.4A1 1 0 0 0 13.2 2Z"/>
+    </symbol>
+  </svg>
+
+  <header class="hero static" id="hero">
+    <div class="hero-stage">
+      <video class="hero-video" src="assets/images/RLWebsite_BG.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="hero-overlay"></div>
+      <nav class="nav">
+        <a class="brand" href="#top">RL for Roboracer</a>
+        <div class="nav-links">
+          <a href="#modules">Modules</a>
+          <a href="#overview">Overview</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#slides">Slides</a>
+          <a href="#materials">Notebooks</a>
+          <a href="#speakers">Teaching Staff</a>
+          <a href="#setup">Setup</a>
+          <a href="#references">References</a>
+        </div>
+      </nav>
+
+      <section id="top" class="hero-content">
+        <h1 class="hero-title" aria-label="Reinforcement Learning for Roboracer"><span class="hero-unit" aria-hidden="true">Reinforcement</span> <span class="hero-unit" aria-hidden="true">Learning</span> <span class="hero-unit" aria-hidden="true">for</span> <span class="hero-unit" aria-hidden="true">Roboracer</span></h1>
+        <div class="hero-desc">
+          <p class="subtitle">Hands-on RL: From Sim to Real Autonomous Racing</p>
+          <div class="button-row">
+            <a class="button primary" href="#slides">View slides</a>
+            <a class="button" href="#materials">Notebooks</a>
+            <a class="button"
+               href="https://github.com/dhyeyshah28/RL_for_Roboracer"
+               target="_blank"
+               rel="noopener">
+               GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="scroll-hint" aria-hidden="true">Scroll</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="modules" class="section alt">
+      <h2 class="reveal-up">The Three Modules</h2>
+      <p>From a car that can barely stay on track to one that beats the field, each module builds on the last.</p>
+      <div class="cards three">
+        <article class="card module reveal">
+          <div class="avatar"><span>1</span></div>
+          <h3>Learn to Drive</h3>
+          <div class="badge-row"><span class="speed-badge">FAST<svg class="icon bolt"><use href="#icon-bolt"/></svg></span></div>
+          <p>Train a policy from scratch, then with Stable-Baselines3, until the car laps without crashing.</p>
+          <ul>
+            <li>MDP formulation &amp; reward basics</li>
+            <li>PPO from scratch: actor-critic, GAE</li>
+            <li>Practical training with SB3</li>
+          </ul>
+          <div class="module-gif">
+            <img src="assets/images/spielbergzoomedcrop.gif?v=2" alt="Module 1: trained policy lapping the Spielberg track" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="card module reveal">
+          <div class="avatar"><span>2</span></div>
+          <h3>Learn to Race</h3>
+          <div class="badge-row"><span class="speed-badge">FASTER<svg class="icon bolt"><use href="#icon-bolt"/></svg><svg class="icon bolt"><use href="#icon-bolt"/></svg></span></div>
+          <p>Shape the reward for speed, dodge static and dynamic obstacles, then deploy on the real car.</p>
+          <ul>
+            <li>Reward shaping for fast, smooth laps</li>
+            <li>Static &amp; dynamic obstacle avoidance</li>
+            <li>ROS&nbsp;2 deployment on hardware</li>
+          </ul>
+          <div class="module-gif">
+            <img src="assets/images/dynamic_obscrop.gif?v=2" alt="Module 2: avoiding a dynamic obstacle on track" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="card module reveal">
+          <div class="avatar"><span>3</span></div>
+          <h3>Learn to Win</h3>
+          <div class="badge-row"><span class="speed-badge">FASTEST<svg class="icon bolt"><use href="#icon-bolt"/></svg><svg class="icon bolt"><use href="#icon-bolt"/></svg><svg class="icon bolt"><use href="#icon-bolt"/></svg></span></div>
+          <p>Optimize the raceline, learn residual policies on classical controllers, and see RL for everything.</p>
+          <ul>
+            <li>Trajectory &amp; raceline optimization</li>
+            <li>Residual policies on classical controllers</li>
+            <li>Learning dynamics</li>
+          </ul>
+          <div class="module-gif">
+            <img src="assets/images/trajcrop.gif" alt="Module 3: optimized raceline trajectory" loading="lazy" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <h2 class="reveal-up">Overview</h2>
+      <p>
+        This course introduces reinforcement learning (RL) as a practical framework for autonomous racing on the Roboracer platform, treating learned
+        policies as a principled extension of classical planning and control rather than a replacement for them. We frame perception, planning, and control
+        as a single closed-loop decision problem in which a parametric policy maps raw LiDAR scans and odometry directly to steering and speed commands,
+        while vehicle dynamics, actuator limits, and track geometry enter as explicit domain priors. The course content is organized into three progressive
+        modules &mdash; <strong>Learn to Drive</strong>, <strong>Learn to Race</strong>, and <strong>Learn to Win</strong> &mdash; each shipped as a slide
+        deck and one or more hands-on Colab notebooks, so you build a policy from scratch, shape it into a competitive racer, and deploy it on the
+        physical Roboracer car. Emphasis throughout is on reward design, domain randomization, and safety filtering, so that learned policies stay
+        data-efficient, robust, and deployable on real hardware &mdash; the same ideas that carry over to RL applications well beyond racing.
+      </p>
+
+
+            <h3>The Racing Decision Loop</h3>
+
+      <div class="graphical-abstract">
+    <img
+        src="assets/images/car_homepage.png"
+        alt="The Roboracer 1:10 scale car"
+    />
+</div>
+
+
+ <div class="math-box">
+     \[
+\begin{aligned}
+\pi^\star({\color{#8BC34A}{\xi}})
+=
+\arg\max_{\pi\in\Pi}\;
+\mathbb{E}_{{\color{#8BC34A}{\xi}}}
+\Big[\textstyle\sum_{t=0}^{T}\gamma^{t}\,
+{\color{#E57373}{r}}(s_t,a_t,{\color{#8BC34A}{\xi}})\Big]
+\\[0.5em]
+\text{s.t.}\quad
+s_{t+1}=
+{\color{#64B5F6}{f}}(s_t,a_t,
+{\color{#8BC34A}{\xi}}),
+\quad
+{\color{#64B5F6}{c}}(s_t,a_t)
+\le 0
+\end{aligned}
+\]
+
+\[
+{\color{#B39DDB}{\pi_\theta}}
+:
+o_t
+\longmapsto
+a_t = (\delta_t,\, v_t)
+\]
+  </div>
+
+      <p class="abstraction-description">
+  Here,
+  \( {\color{#8BC34A}{\xi}} \)
+  denotes the sampled track layout, vehicle parameters, and opponent scenarios,
+  \( {\color{#E57373}{r}} \)
+  defines a domain-aware reward combining lap time, track progress, and collision penalties,
+  \( {\color{#64B5F6}{f}} \)
+  and
+  \( {\color{#64B5F6}{c}} \)
+  encode the vehicle dynamics and the safety and actuation constraints,
+  and
+  \( {\color{#B39DDB}{\pi_\theta}} \)
+  represents the learned policy mapping observations to steering angle and speed commands.
+</p>
+
+    </section>
+
+
+    <section id="roadmap" class="section alt">
+      <h2 class="reveal-up">How This Course Works</h2>
+      <p>
+        Every module ships as a slide deck and one or more
+        Colab notebooks you run end to end in the browser, no local install or GPU required. Here is what to expect from each module.
+      </p>
+
+      <div class="timeline">
+        <div class="slot reveal">
+          <div class="step-meta">
+            <div class="time">Step 1</div>
+            <div class="step-icon"><svg class="icon"><use href="#icon-read"/></svg></div>
+          </div>
+          <div class="details">
+            <h3>Read</h3>
+            <p>Start with the slide deck for the formal treatment: the MDP formulation, the network architecture, and the exact PPO update rule used in the notebook. The deck also gives a simple, section-by-section walkthrough of the notebook, so you know what each part does before you run it.</p>
+          </div>
+        </div>
+
+        <div class="slot reveal">
+          <div class="step-meta">
+            <div class="time">Step 2</div>
+            <div class="step-icon"><svg class="icon"><use href="#icon-run"/></svg></div>
+          </div>
+          <div class="details">
+            <h3>Run</h3>
+            <p>Open the module's Colab notebook and run every cell top to bottom. No ROS installation and no prior RL experience required &mdash; each notebook explains every concept as it introduces it, and trains a policy in well under an hour on a free Colab GPU.</p>
+          </div>
+        </div>
+
+        <div class="slot reveal">
+          <div class="step-meta">
+            <div class="time">Step 3</div>
+            <div class="step-icon"><svg class="icon"><use href="#icon-deploy"/></svg></div>
+          </div>
+          <div class="details">
+            <h3>Deploy</h3>
+            <p>From Module 2 onward, take the policy you trained in simulation and run it for real, as a ROS 2 node on the physical Roboracer car.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <section id="slides" class="section alt">
+  <h2 class="reveal-up">Tutorial Slides</h2>
+
+  <p>
+    Each module's slide deck opens in the browser with its own page-by-page viewer.
+  </p>
+
+  <div class="cards three">
+
+    <a class="card slide-card reveal" href="slides/module1.html">
+      <div class="slide-thumb">
+        <img src="assets/slides/module1-learn-to-drive/slide-001.png" alt="Module 1: Learn to Drive — first slide" loading="lazy" />
+        <span class="slide-thumb-play"><svg class="icon"><use href="#icon-slides"/></svg>View slides</span>
+      </div>
+      <h3>Module 1: Learn to Drive</h3>
+    </a>
+
+    <a class="card slide-card reveal" href="slides/module2.html">
+      <div class="slide-thumb">
+        <img src="assets/slides/module2-learn-to-race/slide-001.png" alt="Module 2: Learn to Race — first slide" loading="lazy" />
+        <span class="slide-thumb-play"><svg class="icon"><use href="#icon-slides"/></svg>View slides</span>
+      </div>
+      <h3>Module 2: Learn to Race</h3>
+    </a>
+
+    <a class="card slide-card reveal" href="slides/module3.html">
+      <div class="slide-thumb">
+        <img src="assets/slides/module3-learn-to-win/slide-001.png" alt="Module 3: Learn to Win — first slide" loading="lazy" />
+        <span class="slide-thumb-play"><svg class="icon"><use href="#icon-slides"/></svg>View slides</span>
+      </div>
+      <h3>Module 3: Learn to Win</h3>
+    </a>
+
+  </div>
+</section>
+
+    <section id="materials" class="section">
+      <h2 class="reveal-up">Interactive Notebooks</h2>
+      <p>Run every module's code end to end in Google Colab &mdash; no local install or GPU required.</p>
+
+      <div class="materials-grid">
+        <article class="material reveal">
+          <div class="material-head">
+            <span class="material-icon"><svg class="icon"><use href="#icon-book"/></svg></span>
+            <h3>Module 1: Learn to Drive</h3>
+          </div>
+          <ul class="material-list">
+            <li><a href="https://colab.research.google.com/github/dhyeyshah28/RL_for_Roboracer/blob/main/notebooks/Mod1_LearnToDrive.ipynb" target="_blank" rel="noopener"><svg class="icon link-icon"><use href="#icon-colab"/></svg>PPO from Scratch</a></li>
+            <li><a href="https://github.com/dhyeyshah28/RL_for_Roboracer/blob/main/notebooks/export_ppo_onnx.py" target="_blank" rel="noopener"><svg class="icon link-icon"><use href="#icon-code"/></svg>Export to ONNX</a></li>
+            <li><a href="https://github.com/dhyeyshah28/RL_for_Roboracer/blob/main/notebooks/ppo_deploy_node.py" target="_blank" rel="noopener"><svg class="icon link-icon"><use href="#icon-code"/></svg>Deployment Node</a></li>
+          </ul>
+        </article>
+
+        <article class="material reveal">
+          <div class="material-head">
+            <span class="material-icon"><svg class="icon"><use href="#icon-book"/></svg></span>
+            <h3>Module 2: Learn to Race</h3>
+          </div>
+          <ul class="material-list">
+            <li><a href="https://colab.research.google.com/github/dhyeyshah28/RL_for_Roboracer/blob/main/notebooks/Mod2_LearnToRace.ipynb" target="_blank" rel="noopener"><svg class="icon link-icon"><use href="#icon-colab"/></svg>Reward Shaping</a></li>
+            <li><a href="https://colab.research.google.com/github/dhyeyshah28/RL_for_Roboracer/blob/main/notebooks/Mod2.1_StaticObsAvoidance.ipynb" target="_blank" rel="noopener"><svg class="icon link-icon"><use href="#icon-colab"/></svg>Static Obstacles</a></li>
+            <li><a href="https://colab.research.google.com/github/dhyeyshah28/RL_for_Roboracer/blob/main/notebooks/Mod2.2_DynamicObsAvoidance.ipynb" target="_blank" rel="noopener"><svg class="icon link-icon"><use href="#icon-colab"/></svg>Dynamic Obstacles</a></li>
+          </ul>
+        </article>
+
+        <article class="material reveal">
+          <div class="material-head">
+            <span class="material-icon"><svg class="icon"><use href="#icon-book"/></svg></span>
+            <h3>Module 3: Learn to Win</h3>
+          </div>
+          <ul class="material-list">
+            <li><a href="https://colab.research.google.com/github/dhyeyshah28/RL_for_Roboracer/blob/main/notebooks/Mod3.1_TrajOptimization.ipynb" target="_blank" rel="noopener"><svg class="icon link-icon"><use href="#icon-colab"/></svg>Trajectory Opt.</a></li>
+            <li><a href="https://colab.research.google.com/github/dhyeyshah28/RL_for_Roboracer/blob/main/notebooks/Mod3.2_ResidualMPC_RL.ipynb" target="_blank" rel="noopener"><svg class="icon link-icon"><use href="#icon-colab"/></svg>Residual MPC+RL</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+   <section id="speakers" class="section alt">
+  <h2 class="reveal-up">Teaching Staff</h2>
+
+  <div class="cards six">
+
+    <article class="card speaker reveal">
+      <img class="speaker-photo"
+           src="assets/images/rahul-mangharam.png"
+           alt="Rahul Mangharam headshot" />
+
+      <h3>Rahul Mangharam</h3>
+
+      <p class="speaker-affiliation">
+        Instructor<br>
+        Professor, Electrical and Systems Engineering<br>University of Pennsylvania
+      </p>
+    </article>
+
+    <article class="card speaker reveal">
+      <img class="speaker-photo"
+           src="assets/images/Ahmad.png?v=2"
+           alt="Ahmad Amine headshot" />
+
+      <h3>Ahmad Amine</h3>
+
+      <p class="speaker-affiliation">
+        Teaching Assistant<br>
+        Electrical and Systems Engineering<br>University of Pennsylvania
+      </p>
+    </article>
+
+    <article class="card speaker reveal">
+      <img class="speaker-photo"
+           src="assets/images/cedric.jpg"
+           alt="Cedric Hollande headshot" />
+
+      <h3>Cedric Hollande</h3>
+
+      <p class="speaker-affiliation">
+        Teaching Assistant<br>
+        Mechanical Engineering and Applied Mechanics<br>University of Pennsylvania
+      </p>
+    </article>
+
+    <article class="card speaker reveal">
+      <img class="speaker-photo"
+           src="assets/images/mansi.jpg"
+           alt="Mansi Shekhar headshot" />
+
+      <h3>Mansi Shekhar</h3>
+
+      <p class="speaker-affiliation">
+        Teaching Assistant<br>
+        Robotics<br>University of Pennsylvania
+      </p>
+    </article>
+
+    <article class="card speaker reveal">
+      <img class="speaker-photo"
+           src="assets/images/milan.jpg"
+           alt="Milan Manoj headshot" />
+
+      <h3>Milan Manoj</h3>
+
+      <p class="speaker-affiliation">
+        Teaching Assistant<br>
+        Robotics<br>University of Pennsylvania
+      </p>
+    </article>
+
+    <article class="card speaker reveal">
+      <img class="speaker-photo"
+           src="assets/images/dhyey.jpeg"
+           alt="Dhyey Shah headshot" />
+
+      <h3>Dhyey Shah</h3>
+
+      <p class="speaker-affiliation">
+        Teaching Assistant<br>
+        Robotics<br>University of Pennsylvania
+      </p>
+    </article>
+
+  </div>
+</section>
+
+    <section id="setup" class="section">
+      <h2 class="reveal-up">Setup</h2>
+      <p>
+        Everything runs directly in Google Colab &mdash; no local install, no GPU, and no setup required. Each
+        module's notebook link above opens ready to run, top to bottom.
+      </p>
+      <p>
+        Module 1 also includes <code>export_ppo_onnx.py</code> and <code>ppo_deploy_node.py</code>, the scripts
+        for exporting a trained policy and running it on the car, and every module has a matching in-browser
+        slide deck above.
+      </p>
+      <p class="note">
+        Deploying a trained policy on the physical car additionally requires ROS&nbsp;2 and the Roboracer system
+        stack on the onboard computer &mdash; see <code>ppo_deploy_node.py</code> for the deployment node.
+      </p>
+    </section>
+
+    <section id="references" class="section alt">
+      <h2 class="reveal-up">References and resources</h2>
+      <ul class="resource-list">
+        <li><a href="https://roboracer.ai/" target="_blank" rel="noopener">Roboracer</a> &mdash; the 1:10 scale autonomous racing platform and community (formerly F1TENTH).</li>
+        <li><a href="https://github.com/f1tenth/f1tenth_gym" target="_blank" rel="noopener">Roboracer Gym</a> &mdash; the simulation environment used throughout the tutorial.</li>
+        <li><a href="https://f1tenth-coursekit.readthedocs.io/" target="_blank" rel="noopener">Roboracer Course Kit</a> &mdash; lectures and labs on the full autonomy stack.</li>
+        <li><a href="https://gymnasium.farama.org/" target="_blank" rel="noopener">Gymnasium</a> &mdash; the standard API for reinforcement learning environments.</li>
+        <li><a href="https://stable-baselines3.readthedocs.io/" target="_blank" rel="noopener">Stable-Baselines3</a> &mdash; reference implementations of PPO, SAC, and related algorithms.</li>
+      </ul>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <p>&copy; 2026 RL for Roboracer. Built with a lightweight academic project page template.</p>
+  </footer>
+  <script>
+    // Scroll-driven hero, after roboracer.ai's HeroChapter: while the
+    // stage is pinned, the video pushes in and darkens, the title words
+    // rise in one by one, then the tagline fades in; on exit it all fades.
+    (function () {
+      var hero = document.getElementById('hero');
+      if (!hero) return;
+      var title = hero.querySelector('.hero-title');
+      var units = Array.prototype.slice.call(hero.querySelectorAll('.hero-unit'));
+
+      // Share one gradient across all words so it sweeps the whole line.
+      function layoutGradient() {
+        var w = title.scrollWidth;
+        units.forEach(function (u) {
+          u.style.backgroundSize = w + 'px 100%';
+          u.style.backgroundPosition = -u.offsetLeft + 'px 0';
+        });
+      }
+      window.addEventListener('resize', layoutGradient);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutGradient);
+      layoutGradient();
+
+      hero.classList.remove('static');
+      layoutGradient();
+
+      var video = hero.querySelector('.hero-video');
+      var overlay = hero.querySelector('.hero-overlay');
+      var desc = hero.querySelector('.hero-desc');
+      var hint = hero.querySelector('.scroll-hint');
+
+      function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+      function seg(p, a, b) { return clamp((p - a) / (b - a)); }
+      function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+      function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+      var target = 0, shown = 0, exitT = 0, exitShown = 0, running = false;
+
+      function measure() {
+        var vh = window.innerHeight;
+        var top = hero.getBoundingClientRect().top + window.scrollY;
+        var travel = hero.offsetHeight - vh;
+        target = clamp((window.scrollY - top) / travel);
+        exitT = clamp((window.scrollY - top - travel) / vh);
+      }
+
+      function render() {
+        var p = shown, q = exitShown;
+        var wide = window.innerWidth >= 768;
+
+        video.style.transform = 'scale(' + (1 + 0.12 * p) + ')';
+        overlay.style.opacity = (0.4 + 0.4 * seg(p, 0.08, 0.45) + 0.22 * seg(q, 0, 0.6)).toFixed(3);
+
+        var n = units.length, dur = 0.11, start = 0.1, end = 0.42;
+        var step = n > 1 ? (end - dur - start) / (n - 1) : 0;
+        units.forEach(function (u, i) {
+          var e = easeOut(seg(p, start + i * step, start + i * step + dur));
+          u.style.transform = 'translateY(' + (1 - e) * 110 + '%)';
+          u.style.opacity = e.toFixed(3);
+        });
+
+        var zoom = 1 + (wide ? 0.08 : 0.04) * easeInOut(seg(p, 0.1, 0.42));
+        var fade = 1 - easeInOut(seg(q, 0.22, 0.62));
+        title.style.transform = 'scale(' + zoom + ')';
+        title.style.opacity = fade.toFixed(3);
+        desc.style.opacity = (seg(p, 0.38, 0.46) * fade).toFixed(3);
+        desc.style.visibility = p < 0.38 ? 'hidden' : 'visible';
+        hint.style.opacity = (1 - seg(p, 0, 0.05)).toFixed(3);
+      }
+
+      // Ease the displayed progress toward the scroll position (like a
+      // GSAP scrub) so the motion stays smooth under wheel steps.
+      function tick() {
+        shown += (target - shown) * 0.12;
+        exitShown += (exitT - exitShown) * 0.12;
+        if (Math.abs(target - shown) < 0.0005 && Math.abs(exitT - exitShown) < 0.0005) {
+          shown = target; exitShown = exitT; running = false;
+        }
+        render();
+        if (running) requestAnimationFrame(tick);
+      }
+
+      function onScroll() {
+        measure();
+        if (!running) { running = true; requestAnimationFrame(tick); }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      measure();
+      shown = target; exitShown = exitT;
+      render();
+    })();
+  </script>
+
+  <script>
+    // Fade/rise elements in as they enter the viewport. Respects
+    // reduced-motion (the CSS media query already forces them visible,
+    // so skipping the observer there is just avoiding unnecessary work).
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var els = document.querySelectorAll('.reveal, .reveal-up');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

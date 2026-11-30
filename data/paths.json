@@ -170,7 +170,7 @@
       ],
       "help": [
         { "label": "Build FAQ", "href": "https://f1tenth.readthedocs.io/en/main/getting_started/faq.html" },
-        { "label": "Ask on Slack", "href": "https://join.slack.com/t/robo-racer/shared_invite/zt-47c2yt7if-BGnqzoPjipFh1HwiDazE3Q" }
+        { "label": "Ask on Slack", "href": "https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw" }
       ]
     },
     {
@@ -183,7 +183,7 @@
         "options": [
           { "weeks": 4, "modules": ["A", "B"], "labs": [1, 2, 3, 4], "outcome": "enough to get the car race ready" },
           { "weeks": 10, "modules": ["A", "B", "C", "D"], "labs": [1, 2, 3, 4, 5, 6], "outcome": "teaches you to race efficiently" },
-          { "weeks": 15, "modules": ["A", "B", "C", "D", "E", "F", "G"], "labs": [1, 2, 3, 4, 5, 6, 7, 8, 9], "outcome": "the full semester" }
+          { "weeks": 15, "modules": ["A", "B", "C", "D", "E", "F", "G"], "labs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "outcome": "the full semester" }
         ]
       },
       "steps": [
@@ -240,7 +240,7 @@
           "body": "Classical perception, then machine learning perception.",
           "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleE/index.html",
           "links": [
-            { "label": "Lab 7: perception and vision", "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab7.html" }
+            { "label": "Lab 9: perception and vision", "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab9.html" }
           ]
         },
         {
@@ -249,8 +249,9 @@
           "body": "Detection and pose estimation, raceline optimization, model predictive control, moral decision making.",
           "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/lectures/ModuleF/index.html",
           "links": [
-            { "label": "Lab 8: perception and planning", "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab8.html" },
-            { "label": "Lab 9: robot ethics", "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab9.html" }
+            { "label": "Lab 7: model predictive control", "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab7.html" },
+            { "label": "Lab 8: model predictive path integral control", "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab8.html" },
+            { "label": "Lab 10: reinforcement learning", "href": "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/lab10.html" }
           ]
         },
         {

@@ -1,0 +1,129 @@
+{
+  "_about": "Where a builder buys the car or a part of it. Rendered on /build as the Vendors band above the docs frame (src/components/build/VendorBand.tsx): each vendor is named once with its `standing`, then one tile per product. A product that names a `part` also gets a 'Where to buy' link, and its `links`, on that part's row on /assembly. Both pages import `heading`, `summary` and `vendors` at build time through src/lib/vendors.ts, so the band is in the first paint and never moves the frame under it; the copy served at /data/vendors.json is this same file. Asked for by Rahul Mangharam in Slack (pasted by Cedric, 2026-11-17): 'we can add the powerboard under vendors: buy a powerboard from certified RoboRacer vendors', with a link to one listing (`named_by_rahul` under `sources`). Cedric, the same day, after seeing the band live with the power board alone: 'It should not just be power board but cars and powerboard', so the ready-built car (Ambimat's RoboRacer Core Kit) is the first tile. Wording follows Cedric's ruling of the same day for the Ambimat card on /about: 'an official vendor', never 'the official vendor'. No price is shown: the shop's prices change. `heading`, `summary`, each vendor's `name` and `standing`, and each product's `name`, `line`, button labels (`order.short` replaces `order.label` on a phone, where a tile is one line) and image alt are rendered and are our own words; `links` render on /assembly only. `checked` and `sources` (per product id: where the picture comes from, the shop's listings on the `checked` date, and the evidence for each statement) are bookkeeping, not rendered and not bundled. The build page rebuild (docs/LEARN_TERRAIN.md, step 'Order the parts') can take this file as its vendor list.",
+  "checked": "2026-11-17",
+  "heading": "Vendors",
+  "summary": "Where to buy a ready-built car or the power board",
+  "vendors": [
+    {
+      "id": "ambimat",
+      "name": "Ambimat Electronics",
+      "standing": "An official RoboRacer vendor.",
+      "url": "https://roboracer.ambimat.com/",
+      "products": [
+        {
+          "id": "core-kit",
+          "name": "Ready-built car",
+          "line": "Sold ready-built as the RoboRacer Core Kit.",
+          "order": {
+            "label": "See the Core Kit",
+            "href": "https://roboracer.ambimat.com/autonomous-racing-robotics-kit.html"
+          },
+          "image": {
+            "src": "/media/build/build-car-360.webp",
+            "width": 360,
+            "height": 240,
+            "alt": "A 3D render of an assembled RoboRacer car without its body: a teal deck carrying the computer and an orange-ringed LiDAR, on four wheels"
+          }
+        },
+        {
+          "id": "power-board",
+          "part": "pcb",
+          "name": "Power board",
+          "line": "Powers the Jetson and the LiDAR.",
+          "order": {
+            "label": "Order the power board",
+            "short": "Order the board",
+            "href": "https://orders.ambimat.com/"
+          },
+          "links": [
+            {
+              "label": "Get the design files",
+              "href": "https://github.com/f1tenth/f1tenth_powerboard_v10"
+            }
+          ],
+          "image": {
+            "src": "/media/build/build-power-board-360.webp",
+            "width": 360,
+            "height": 240,
+            "alt": "A render of the power board from above: a blue circuit board with green screw terminals, two toggle switches and two power jacks"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "core-kit": {
+      "image": "our own capture of the /assembly 3D viewer (the site's model of the car, assembled view, default camera) at 1600x1000 on 2026-11-17, cropped to 720x480 around the car and resized to 360x240. It is the site's model, not a photo of Ambimat's kit: rule 8 allows Ambimat's own kit photo on /about only.",
+      "evidence": [
+        {
+          "url": "Cedric, 2026-11-17",
+          "says": "'It should not just be power board but cars and powerboard in that notification.'"
+        },
+        {
+          "url": "https://roboracer.ambimat.com/autonomous-racing-robotics-kit.html",
+          "says": "Ambimat's page for the RoboRacer Core Kit, the address the /about card's 'See the RoboRacer Core Kit' link uses. The kit is the car fully assembled; Core Kit and Core Kit Pro are sold against an emailed quotation (public/data/spinoffs.json, Ambimat Electronics, evidence)."
+        },
+        {
+          "url": "public/data/spinoffs.json",
+          "says": "The /about card's wording, approved by Cedric on 2026-11-17: Ambimat 'sells ready-built cars as the RoboRacer Core Kit'."
+        }
+      ]
+    },
+    "power-board": {
+      "image": "Figure 3 ('PCB top view', 762x384) of Powerboard_v10_1_User_Manual.pdf in https://github.com/f1tenth/f1tenth_powerboard_v10 (the F1TENTH team's manual, author University of Pennsylvania, June 2024, CC BY-SA badge on its first page), cropped to its right three quarters and resized to 360x240",
+      "listings": [
+        {
+          "name": "1 Qty, Non-RoHS",
+          "href": "https://orders.ambimat.com/product/roboracer-power-board-1-qty-non-rohs-compliant/"
+        },
+        {
+          "name": "1 Qty, Non-RoHS, High Current",
+          "href": "https://orders.ambimat.com/product/roboracer-power-board-1-qty-non-rohs-high-current/"
+        },
+        {
+          "name": "1 Qty, RoHS Compliant",
+          "href": "https://orders.ambimat.com/product/roboracer-power-board-1-qty-rohs-compliant/"
+        },
+        {
+          "name": "1 Qty, RoHS Compliant, High Current",
+          "href": "https://orders.ambimat.com/product/roboracer-power-board-1-qty-rohs-compliant-high-current/"
+        },
+        {
+          "name": "3 Qty, Non-RoHS, Bulk Pack",
+          "href": "https://orders.ambimat.com/product/roboracer-power-board-multi-qty-non-rohs-compliant/",
+          "named_by_rahul": true
+        },
+        {
+          "name": "3 Qty, Non-RoHS, High Current, Bulk Pack",
+          "href": "https://orders.ambimat.com/product/roboracer-power-board-3-qty-non-rohs-high-current-bulk-pack/"
+        },
+        {
+          "name": "3 Qty, RoHS Compliant, Bulk Pack",
+          "href": "https://orders.ambimat.com/product/roboracer-power-board-multi-qty-rohs-compliant/"
+        },
+        {
+          "name": "3 Qty, RoHS Compliant, High Current, Bulk Pack",
+          "href": "https://orders.ambimat.com/product/roboracer-power-board-3-qty-rohs-compliant-high-current-bulk-pack/"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "Slack, Rahul Mangharam, pasted by Cedric 2026-11-17",
+          "says": "'we can add the powerboard under vendors. buy a powerboard from certified RoboRacer vendors', linking the three-board Non-RoHS listing. Cedric then asked whether the power board should get a section somewhere on the site, beside the Ambimat card on /about; Rahul: 'Yes.'"
+        },
+        {
+          "url": "https://orders.ambimat.com/",
+          "says": "The shop Neel Shah of Ambimat named for the power board (Slack, 2026-11-17). On 2026-11-17 it lists the eight power board listings above (one board or three, RoHS or not, standard or high current) with an online checkout; `order` points here so a builder picks the listing, and the /about card and the build docs note link the same address."
+        },
+        {
+          "url": "https://github.com/f1tenth/f1tenth_powerboard_v10",
+          "says": "Public repository: the user manual, schematics, bill of materials, Altium layout, Gerber and drill files and the mechanical drawing. 'Developed by a collaboration between Ambimat Electronics and the University of Pennsylvania.' The manual lists the outputs: a 19 V jack for the Jetson, 12 V and 5 V terminal blocks, and headers for the Hokuyo 10LX and 30LX."
+        },
+        {
+          "url": "src/components/racecarAssemblyData.ts",
+          "says": "The /assembly part list's own line for the power board, from the build guide: 'Feeds battery power to the Jetson and LiDAR.'"
+        }
+      ]
+    }
+  }
+}
