@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-21",
+  "updated": "2026-12-28",
   "items": [
     {
       "id": "koirala-2024-f1tenth",
@@ -2647,6 +2647,227 @@
       "url": "https://www.semanticscholar.org/paper/685a7aaeafcec81ae0f748a3e81fc203fe83ee5a",
       "pdf": "https://doi.org/10.1109/access.2026.3702246",
       "abstract": "Future Cooperative Intelligent Transport Systems (C-ITSs) will impose stringent requirements on 6G mobile networks in terms of latency, data rate, and reliability. These requirements must be met in rapidly changing wireless channel conditions. Hence, their fulfillment requires rigorous and reproducible testing environments that enable a seamless transition from simulation to real-world deployment. However, existing testbeds and simulation environments either lack physical realism or fail to scale cost-effectively, hindering comprehensive C-ITS evaluation. To overcome these limitations, we implement the concept of a Digital Triplet, comprising three complementary layers: a full-scale real-world test field, a co-simulation environment for integrating additional simulated entities, and a scaled-down replica of the test field. This architecture enables reliable, reproducible, and scalable testing of future 6G-enabled C-ITS applications across different levels of abstraction. We demonstrate the applicability of the Digital Triplet through multiple case studies. For remote driving, we deploy and optimize a low-latency video streaming system and simulate a mmWave communication channel incorporating Reconfigurable Intelligent Surfaces (RISs). An up to 74% reduced median Glass-to-Glass (G2G) latency is achieved in a mobile network compared to related work using a local network. Moreover, emulating real-world vehicle localization in the scaled test field enables the implementation of cross-domain Nonlinear Model Predictive Control (NMPC)-based vehicular platooning. Finally, we evaluate the NMPC platooning controller in both decentralized (on-vehicle) and centralized (edge cloud) configurations. The results highlight the strong potential of the Digital Triplet to accelerate the development and validation of C-ITS applications within future 6G networks. Video abstract: tiny.cc/digitaltriplet"
+    },
+    {
+      "id": "akgun-2026-sim",
+      "title": "Sim-to-Real Transfer of Reinforcement Learning Policies for Small-Scale Autonomous Racing",
+      "authors": [
+        "Onur Akgün"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "venue_short": "Zenodo (CERN European Organization fo...",
+      "type": "conference",
+      "tags": [
+        "sim-to-real",
+        "systems-platform",
+        "control-mpc"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-28",
+      "source": "openalex",
+      "notes": "relevance score 3",
+      "doi": "10.5281/zenodo.25559668",
+      "url": "https://doi.org/10.5281/zenodo.25559668",
+      "pdf": "https://zenodo.org/records/25559669/files/tam-metin-5113.pdf",
+      "abstract": "Transferring reinforcement learning policies from simulation to physical race cars is challenging because vehicle dynamics, tire–surface interactions, and actuator response can differ between the simulated and physical environments. This review compares three representative studies that evaluated simulation-trained racing policies on physical F1TENTH vehicles. The comparison considers the role of each learned policy in the control architecture, how differences between simulation and the physical vehicle are addressed, and which metrics are reported on the track. In the first study, the end-to-end policy performed worst among the architectures evaluated in simulation but transferred most successfully to the physical vehicle. The second adds a learned correction to the commands of a conventional Pure Pursuit controller and deploys the resulting controller without additional policy training on the vehicle. The third combines actuator dynamics modeling with domain randomization before deploying the simulation-trained policy without additional training on the physical vehicle. The cases show that performance rankings can change between simulation and the physical track and that each transfer result should be interpreted in the context of its control architecture and training conditions. The best lap time captures peak performance among completed laps. The lap completion rate shows how often the vehicle completes the task across repeated attempts. We therefore recommend reporting physical lap times together with the numbers of laps started and completed, along with off-track events or collisions. Documenting track conditions and any safety interventions would also make transfer results easier to compare across experimental setups.",
+      "institutions": [
+        "Türkisch-Deutsche Universität"
+      ]
+    },
+    {
+      "id": "he-2026-at",
+      "title": "At the Limit: Autonomous Vehicle Drifting under Generative Policies",
+      "authors": [
+        "Jie He",
+        "Meixun Qu",
+        "Cheng Hu",
+        "Lei Xie",
+        "Ezio Bartocci",
+        "Radu Grosu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "reinforcement-learning",
+        "sim-to-real",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-28",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2611.33040",
+      "url": "https://doi.org/10.48550/arxiv.2611.33040",
+      "pdf": "https://arxiv.org/pdf/2611.33040",
+      "abstract": "Autonomous drifting requires agile control despite tire-force saturation and highly nonlinear vehicle dynamics. We propose an online reinforcement learning method for flow policies that combines stochastic differential equation (SDE) sampling for exploration with value-based policy optimization. This method supports both training from scratch and fine-tuning a policy pretrained on expert demonstrations. After training, control actions can be generated using either SDEs or ordinary differential equations (ODEs). Experiments on circular and eight-shaped drifting in an F1TENTH digital twin platform show that both training strategies can achieve effective real-time drift control, with tighter tracking, higher success rates, and better robustness under noisy conditions.",
+      "institutions": [
+        "TU Wien",
+        "Zhejiang University"
+      ]
+    },
+    {
+      "id": "zhu-2026-control",
+      "title": "Control Safety-driven Fast Neural Architecture Search",
+      "authors": [
+        "Tingan Zhu",
+        "Mier Li",
+        "Prateek Ganguli",
+        "Samarjit Chakraborty"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform",
+        "perception-estimation",
+        "control-mpc"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-28",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2612.33580",
+      "url": "https://doi.org/10.48550/arxiv.2612.33580",
+      "pdf": "https://arxiv.org/pdf/2612.33580",
+      "abstract": "A racing car estimates its distance to the left wall, the width of the track and its heading from one laser scan. If the three neural networks that produce these estimates must share a fixed memory budget, which one should be largest? The controller may be particularly sensitive to a heading error, yet the accuracy of a proposed heading network will be known only after training. We explain how Spectral-Perturbation Neural Architecture Search (SP-NAS) uses this observation to narrow the search for perception networks in a cyber-physical system. We derive a local sensitivity measure from the feedback dynamics and use it to rank the quantities to be estimated. When assigning target sizes, we use parameter count as a proxy for the prediction accuracy we expect after sufficient training. We show when this heuristic agrees with minimizing a weighted prediction error and why the two can give different allocations. Within the resulting size limits, we train candidate networks briefly and rank them by how closely the simulated vehicle follows the centerline. We then retrain the selected architectures with a longer schedule. Across five budgets and six held-out F1TENTH circuits, the mean cross-track root mean square error fell by $13.6\\%$ to $25.1\\%$ relative to a joint search constrained only by the total budget and by $13.1\\%$ to $29.5\\%$ relative to hand-designed networks. Worked examples explain how the timing, bias and correlation of perception errors affect the choice of an allocation.",
+      "institutions": [
+        "Technical University of Munich",
+        "University of North Carolina at Chapel Hill"
+      ]
+    },
+    {
+      "id": "ganguli-2026-from",
+      "title": "From Inference Accuracy to Closed-Loop Safety: Designing Learning-Enabled Edge/Cloud Cyber-Physical Systems",
+      "authors": [
+        "Prateek Ganguli",
+        "Tingan Zhu",
+        "Cem Baykal",
+        "Samarjit Chakraborty"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "perception-estimation",
+        "reinforcement-learning"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-28",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2612.24608",
+      "url": "https://doi.org/10.48550/arxiv.2612.24608",
+      "pdf": "https://arxiv.org/pdf/2612.24608",
+      "abstract": "A vehicle approaching a bend can steer using a local heading estimate or wait for a more accurate cloud estimate. The turn may begin before the reply arrives. This raises three questions for cyber-physical systems that use machine learning for perception. How do errors and delays affect closed-loop safety? How should a controller combine estimates arriving at different times? When is a cloud request worth its communication cost? We use finite automata to model admissible sequences of deadline hits and misses and bound deviations from a nominal trajectory over a specified horizon. For bounded estimation errors, we use zonotopes to propagate reachable sets through the feedback dynamics. The diameter of each set measures the spread of outcomes, while containment in the admissible region provides a safety test. Sensitivity analysis identifies which state estimates, if improved, would most reduce uncertainty in the controlled output. For asynchronous estimates, we model how long each command acts on the plant within a sampling period. We augment the state with past commands to design linear quadratic feedback for different arrival orders. Alternatively, we predict the current state from a delayed cloud estimate and intervening control inputs. A best linear unbiased estimator combines this prediction with the local estimate, accounting for correlated errors. We study periodic requests, probabilistic policies driven by changes in perception and control signals, and a reinforcement learning policy that uses sensitivity to guide early exploration. Local feedback continues between requests, and the age of each cloud estimate affects its weight. In F1Tenth lane-following simulations, adding the sensitivity prior to training reduced the mean of the maximum cross-track errors per run by 28% with no added delay and by 20% with 100 ms of added delay.",
+      "institutions": [
+        "Technical University of Munich",
+        "University of North Carolina at Chapel Hill"
+      ]
+    },
+    {
+      "id": "gunashekhar-2026-spatial",
+      "title": "Spatial Horizon LPV-MPC for High Speed Autonomous Trajectory Tracking with Dynamic Load Transfer",
+      "authors": [
+        "V. Gunashekhar",
+        "Varun Shukla",
+        "Abhimanyu Singh",
+        "Sidhartha Kumar",
+        "Soumyabrata Maiti",
+        "Husain Kanchwala"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "control-mpc",
+        "sim-to-real",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-28",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2612.15086",
+      "url": "https://doi.org/10.48550/arxiv.2612.15086",
+      "pdf": "https://arxiv.org/pdf/2612.15086",
+      "abstract": "Autonomous trajectory tracking at the handling limit simultaneously demands model fidelity and real-time capabilities. Kinematic Model Predictive control (KMPC) degrades above 4 m/s, while Nonlinear MPC (NMPC) is too slow for 50 Hz embedded control. We propose a spatial-horizon Linear Parameter-Varying MPC (LPV-MPC) that schedules load-dependent tyre cornering stiffnesses from measured longitudinal acceleration, preserving a convex QP whilst capturing dynamic tyre forces. The predictive horizon is parameterised in arc-length, eliminating temporal mis-registration and curvature-induced index-jumping. The framework is validated over 14 steady-state laps (97 s) in the F1TENTH Gym simulator, the framework achieves a mean cross-track error of 2.55 cm at a peak speed of 7.73 m/s, a mean SQP-RTI solve time of 0.81 ms (4.1 % of the 20 ms budget), and zero hard-constraint violations.",
+      "institutions": [
+        "Indian Institute of Technology Delhi"
+      ]
+    },
+    {
+      "id": "smith-2026-marvel",
+      "title": "MARVEL: Safe and Resilient Multi-Agent Reinforcement Learning under Actuator-Side Attacks",
+      "authors": [
+        "Keshawn Smith",
+        "Mohamadamin Rajabinezhad",
+        "Shan Zuo"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "reinforcement-learning",
+        "multi-agent"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-28",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2612.35837",
+      "url": "https://doi.org/10.48550/arxiv.2612.35837",
+      "pdf": "https://arxiv.org/pdf/2612.35837",
+      "abstract": "Multi-agent reinforcement learning (MARL) enables cooperative decision-making in connected autonomous vehicles (CAVs), yet ensuring safety under actuator-side corruptions remains challenging. While recent advances in safe reinforcement learning integrate control barrier function (CBF)-based safety filtering and reward shaping to encourage policies to internalize safety constraints, extending this paradigm to address resilience against actuator-side attacks remains largely unexplored. We propose MARVEL, a unified framework for resilience-aware cooperative learning and control that integrates attack-resilient control barrier functions (AR-CBFs) into MARL training. MARVEL combines attack-resilient safety filtering with resilience-aware reward shaping to minimize corrective interventions and preserve future maneuver feasibility, encouraging policies to internalize both safety and resilience objectives. Preliminary CARLA highway experiments using only a nominal CBF-QP at runtime suggest that MARVEL reduces collision rates under attack from 18% to 4% and recovery time by 65% compared with filter-only training, while reducing training-time filter interventions from 28.4% to 11.3%. Physical validation on cooperative F1TENTH vehicles is planned.",
+      "institutions": [
+        "University of Connecticut"
+      ]
+    },
+    {
+      "id": "baykal-2026-scheduling",
+      "title": "Scheduling Cloud DNN Inference in Autonomous CPS",
+      "authors": [
+        "Cem Baykal",
+        "Prateek Ganguli",
+        "Tingan Zhu",
+        "Samarjit Chakraborty"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "perception-estimation",
+        "control-mpc",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-28",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2612.37979",
+      "url": "https://doi.org/10.48550/arxiv.2612.37979",
+      "pdf": "https://arxiv.org/pdf/2612.37979",
+      "abstract": "A fundamental problem in cloud robotics is to determine when a robot should request remote perception while continuing to control its motion locally. A request consumes communication and computing resources, and its result describes an earlier state of the robot. We study autonomous cyber-physical systems in which an onboard deep neural network (DNN) processes every observation and a cloud DNN provides a second estimate for selected observations. The objective is to reduce the frequency of cloud inference while limiting deviations from a reference trajectory. Existing approaches to robot offloading select a prediction source or allocate a communication budget according to prediction quality and cost. In our formulation, the local controller has already issued a command when the scheduler decides whether to request a correction for subsequent commands. We use this control response to assess the relevance of a change in perception. The proposed Shift-Response Policy (SRP) combines normalized changes in the local estimates and the issued commands to determine a request probability. SRP includes the current sample in its running statistics, whereas a second policy, SRP-o, uses the preceding statistics. We derive conditions under which a delayed correction reduces estimation error and establish bounds on observation age. In closed-loop simulations on seven held-out F1TENTH circuits with a delay of 20 control periods, SRP requested cloud inference on 4.367% of steps, compared with 6.670% for the lowest-rate periodic policy evaluated. This represents a 34.5% reduction in requests per step. The mean maximum cross-track error decreased from 55.824 to 53.067 cm, while the root mean square error increased by 0.088 cm.",
+      "institutions": [
+        "Technical University of Munich",
+        "University of North Carolina at Chapel Hill"
+      ]
     }
   ]
 }
